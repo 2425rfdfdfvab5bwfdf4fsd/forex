@@ -1,0 +1,1 @@
+- [Forex AI Predictor setup](forex-ai-predictor.md) — Next.js 14 + Tailwind v4 + Groq SDK; key config decisions for this stack.

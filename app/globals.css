@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -46,7 +44,6 @@ body {
   border-radius: 8px;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -62,7 +59,6 @@ body {
   background: #3A4560;
 }
 
-/* Select styling */
 select {
   -webkit-appearance: none;
   appearance: none;
@@ -73,7 +69,6 @@ select {
   padding-right: 2.5rem !important;
 }
 
-/* Pulse animation for loading */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
