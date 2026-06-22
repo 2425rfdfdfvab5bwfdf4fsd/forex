@@ -111,3 +111,4 @@ npm run lint      # ESLint
 | 1 — MVP | ✅ Complete | Predictor + journal (localStorage) |
 | 2 — Accounts | Planned | Auth + PostgreSQL journal + win rate dashboard |
 | 3 — Direct upload | Planned | Upload chart image directly, skip ChatGPT step |
+# forex
