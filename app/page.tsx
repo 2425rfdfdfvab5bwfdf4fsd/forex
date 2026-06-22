@@ -5,6 +5,7 @@ import LoadingSkeleton from '@/components/predictor/LoadingSkeleton'
 import { Prediction, JournalEntry } from '@/lib/types'
 import { saveToJournal } from '@/lib/journal'
 import { PAIRS, TIMEFRAMES, SESSIONS, BIASES, FIELD_STYLE, MIN_ANALYSIS_CHARS } from '@/lib/constants'
+import ChatGPTPrompt from '@/components/predictor/ChatGPTPrompt'
 
 const FETCH_TIMEOUT_MS = 90_000
 
@@ -236,30 +237,34 @@ export default function PredictorPage() {
       )}
 
       {!prediction && !loading && (
-        <div className="card p-6 space-y-4">
-          <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            How to use the Forex AI Predictor
-          </h3>
-          <div className="grid md:grid-cols-4 gap-4">
-            {[
-              { step: '1', title: 'Open your chart',       desc: 'Take a screenshot of your setup on TradingView, MT4, or MT5' },
-              { step: '2', title: 'Get ChatGPT analysis',  desc: 'Upload screenshot to ChatGPT (GPT-4o) with the analysis prompt' },
-              { step: '3', title: 'Fill in context',       desc: 'Select pair, timeframe, session and optionally your own bias' },
-              { step: '4', title: 'Get your prediction',   desc: 'Paste the analysis and click Analyse Trade for a structured recommendation' },
-            ].map((item) => (
-              <div key={item.step} className="card-elevated p-4 space-y-2">
-                <div
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                  style={{ background: 'rgba(59,130,246,0.2)', color: '#3B82F6' }}
-                >
-                  {item.step}
+        <>
+          <div className="card p-6 space-y-4">
+            <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>
+              How to use the Forex AI Predictor
+            </h3>
+            <div className="grid md:grid-cols-4 gap-4">
+              {[
+                { step: '1', title: 'Open your chart',      desc: 'Take a screenshot of your setup on TradingView, MT4, or MT5' },
+                { step: '2', title: 'Get ChatGPT analysis', desc: 'Upload screenshot to ChatGPT (GPT-4o) and paste the prompt below' },
+                { step: '3', title: 'Fill in context',      desc: 'Select pair, timeframe, session and optionally your own bias' },
+                { step: '4', title: 'Get your prediction',  desc: 'Paste the analysis and click Analyse Trade for a structured recommendation' },
+              ].map((item) => (
+                <div key={item.step} className="card-elevated p-4 space-y-2">
+                  <div
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+                    style={{ background: 'rgba(59,130,246,0.2)', color: '#3B82F6' }}
+                  >
+                    {item.step}
+                  </div>
+                  <p className="text-sm font-medium text-white">{item.title}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{item.desc}</p>
                 </div>
-                <p className="text-sm font-medium text-white">{item.title}</p>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{item.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+
+          <ChatGPTPrompt />
+        </>
       )}
     </div>
   )
