@@ -26,8 +26,8 @@ export const SANITIZE_MAX_CHARS = 8000
 // ─── AI model configuration ───────────────────────────────────────────────────
 
 export const AI_MODELS = {
-  primary:  'llama-3.3-70b-versatile',
-  fallback: 'mixtral-8x7b-32768',
+  primary:  'meta-llama/llama-4-maverick-17b-128e-instruct',
+  fallback: 'llama-3.1-8b-instant',
 } as const
 
 export const AI_CONFIG = {

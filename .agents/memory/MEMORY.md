@@ -1,1 +1,2 @@
 - [Forex AI Predictor setup](forex-ai-predictor.md) — Next.js 14 + Tailwind v4 + Groq SDK; key config decisions for this stack.
+- [Groq model availability](groq-models.md) — llama-3.3-70b-versatile + mixtral-8x7b-32768 both decommissioned; use llama-4-maverick + llama-3.1-8b-instant instead.
