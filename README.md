@@ -113,3 +113,4 @@ npm run lint      # ESLint
 | 3 — Direct upload | Planned | Upload chart image directly, skip ChatGPT step |
 # forex
 # forex
+# forex
