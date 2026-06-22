@@ -2,27 +2,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { JournalEntry, TradeOutcome } from '@/lib/types'
 import { getJournal, updateOutcome, deleteEntry, exportToCSV, getStats } from '@/lib/journal'
-import OutcomeModal from '@/components/OutcomeModal'
-
-const OUTCOME_STYLES: Record<TradeOutcome, { color: string; bg: string; label: string }> = {
-  WIN:       { color: '#22C55E', bg: 'rgba(34,197,94,0.15)',    label: 'Win' },
-  LOSS:      { color: '#EF4444', bg: 'rgba(239,68,68,0.15)',    label: 'Loss' },
-  BREAKEVEN: { color: '#F59E0B', bg: 'rgba(245,158,11,0.15)',   label: 'B/E' },
-  PENDING:   { color: '#3B82F6', bg: 'rgba(59,130,246,0.15)',   label: 'Open' },
-  MISSED:    { color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)',  label: 'Missed' },
-}
-
-const DIR_STYLES = {
-  BUY:        { color: '#22C55E' },
-  SELL:       { color: '#EF4444' },
-  'NO TRADE': { color: '#9CA3AF' },
-}
-
-const CONF_STYLES = {
-  HIGH:   { color: '#F59E0B' },
-  MEDIUM: { color: '#3B82F6' },
-  LOW:    { color: '#EAB308' },
-}
+import OutcomeModal from '@/components/journal/OutcomeModal'
+import { OUTCOME_STYLES, DIRECTION_STYLES, CONFIDENCE_STYLES } from '@/lib/constants'
 
 export default function JournalPage() {
   const [entries, setEntries] = useState<JournalEntry[]>([])
@@ -76,11 +57,11 @@ export default function JournalPage() {
       {entries.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {[
-            { label: 'Total Trades', value: stats.total, color: 'var(--text-primary)' },
-            { label: 'Wins', value: stats.wins, color: '#22C55E' },
-            { label: 'Losses', value: stats.losses, color: '#EF4444' },
-            { label: 'Break-even', value: stats.breakeven, color: '#F59E0B' },
-            { label: 'Win Rate', value: `${stats.winRate}%`, color: stats.winRate >= 50 ? '#22C55E' : '#EF4444' },
+            { label: 'Total Trades', value: stats.total,     color: 'var(--text-primary)' },
+            { label: 'Wins',         value: stats.wins,      color: '#22C55E' },
+            { label: 'Losses',       value: stats.losses,    color: '#EF4444' },
+            { label: 'Break-even',   value: stats.breakeven, color: '#F59E0B' },
+            { label: 'Win Rate',     value: `${stats.winRate}%`, color: stats.winRate >= 50 ? '#22C55E' : '#EF4444' },
           ].map((s) => (
             <div key={s.label} className="card-elevated p-4 text-center space-y-1">
               <p className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
@@ -96,10 +77,7 @@ export default function JournalPage() {
 
       {/* Empty state */}
       {entries.length === 0 && (
-        <div
-          className="card p-16 text-center space-y-3"
-          style={{ borderStyle: 'dashed' }}
-        >
+        <div className="card p-16 text-center space-y-3" style={{ borderStyle: 'dashed' }}>
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mx-auto"
             style={{ background: 'var(--bg-elevated)' }}
@@ -134,9 +112,9 @@ export default function JournalPage() {
               <tbody>
                 {entries.map((entry, idx) => {
                   const isExpanded = expanded === entry.id
-                  const outStyle = OUTCOME_STYLES[entry.outcome]
-                  const dirStyle = DIR_STYLES[entry.direction]
-                  const confStyle = CONF_STYLES[entry.confidence]
+                  const outStyle  = OUTCOME_STYLES[entry.outcome]
+                  const dirStyle  = DIRECTION_STYLES[entry.direction]
+                  const confStyle = CONFIDENCE_STYLES[entry.confidence]
 
                   return (
                     <>
@@ -145,7 +123,9 @@ export default function JournalPage() {
                         className="cursor-pointer transition-colors"
                         style={{
                           borderBottom: isExpanded ? 'none' : '1px solid var(--border)',
-                          background: isExpanded ? 'var(--bg-elevated)' : idx % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)',
+                          background: isExpanded
+                            ? 'var(--bg-elevated)'
+                            : idx % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)',
                         }}
                         onClick={() => setExpanded(isExpanded ? null : entry.id)}
                       >
@@ -173,15 +153,9 @@ export default function JournalPage() {
                         <td className="px-4 py-3 mono text-xs" style={{ color: '#EF4444' }}>
                           {entry.stopLoss}
                         </td>
-                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>
-                          {entry.tp1}
-                        </td>
-                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>
-                          {entry.tp2}
-                        </td>
-                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>
-                          {entry.tp3}
-                        </td>
+                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>{entry.tp1}</td>
+                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>{entry.tp2}</td>
+                        <td className="px-4 py-3 mono text-xs" style={{ color: '#22C55E' }}>{entry.tp3}</td>
                         <td className="px-4 py-3">
                           <button
                             onClick={(e) => { e.stopPropagation(); setModal(entry) }}
@@ -201,6 +175,7 @@ export default function JournalPage() {
                           </button>
                         </td>
                       </tr>
+
                       {isExpanded && (
                         <tr key={`${entry.id}-expanded`}>
                           <td

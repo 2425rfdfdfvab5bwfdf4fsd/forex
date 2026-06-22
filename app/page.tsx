@@ -1,29 +1,10 @@
 'use client'
 import { useState } from 'react'
-import PredictionCard from '@/components/PredictionCard'
-import LoadingSkeleton from '@/components/LoadingSkeleton'
-import { Prediction } from '@/lib/types'
+import PredictionCard from '@/components/predictor/PredictionCard'
+import LoadingSkeleton from '@/components/predictor/LoadingSkeleton'
+import { Prediction, JournalEntry } from '@/lib/types'
 import { saveToJournal } from '@/lib/journal'
-import { JournalEntry } from '@/lib/types'
-
-const PAIRS = [
-  'EUR/USD', 'GBP/USD', 'USD/JPY', 'USD/CHF', 'AUD/USD', 'USD/CAD', 'NZD/USD',
-  'EUR/GBP', 'EUR/JPY', 'GBP/JPY', 'AUD/JPY', 'EUR/AUD', 'GBP/AUD',
-  'XAU/USD', 'XAG/USD', 'US30', 'NAS100', 'SPX500',
-]
-const TIMEFRAMES = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1', 'W1']
-const SESSIONS = ['Asian', 'London', 'New York', 'London/NY Overlap']
-const BIASES = ['No Bias', 'Bullish', 'Bearish']
-
-const FIELD_STYLE = {
-  background: 'var(--bg-elevated)',
-  border: '1px solid var(--border)',
-  color: 'var(--text-primary)',
-  borderRadius: '8px',
-  padding: '0.625rem 0.875rem',
-  fontSize: '0.875rem',
-  width: '100%',
-}
+import { PAIRS, TIMEFRAMES, SESSIONS, BIASES, FIELD_STYLE, MIN_ANALYSIS_CHARS } from '@/lib/constants'
 
 export default function PredictorPage() {
   const [pair, setPair] = useState('')
@@ -36,7 +17,7 @@ export default function PredictorPage() {
   const [prediction, setPrediction] = useState<Prediction | null>(null)
   const [saved, setSaved] = useState(false)
 
-  const canSubmit = pair && timeframe && session && analysis.trim().length >= 100 && !loading
+  const canSubmit = pair && timeframe && session && analysis.trim().length >= MIN_ANALYSIS_CHARS && !loading
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -97,11 +78,9 @@ export default function PredictorPage() {
     <div className="space-y-8">
       {/* Hero */}
       <div className="text-center space-y-2 pt-2">
-        <h1 className="text-2xl font-bold text-white">
-          AI Trade Predictor
-        </h1>
+        <h1 className="text-2xl font-bold text-white">AI Trade Predictor</h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Paste your ChatGPT chart analysis and get a structured trade prediction trained on SMC & ICT strategies
+          Paste your ChatGPT chart analysis and get a structured trade prediction trained on SMC &amp; ICT strategies
         </p>
       </div>
 
@@ -112,11 +91,9 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Currency Pair *
             </label>
-            <select value={pair} onChange={(e) => setPair(e.target.value)} style={FIELD_STYLE} required>
+            <select value={pair} onChange={(e) => setPair(e.target.value)} style={{ ...FIELD_STYLE }} required>
               <option value="">Select pair</option>
-              {PAIRS.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
+              {PAIRS.map((p) => <option key={p} value={p}>{p}</option>)}
             </select>
           </div>
 
@@ -124,11 +101,9 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Timeframe *
             </label>
-            <select value={timeframe} onChange={(e) => setTimeframe(e.target.value)} style={FIELD_STYLE} required>
+            <select value={timeframe} onChange={(e) => setTimeframe(e.target.value)} style={{ ...FIELD_STYLE }} required>
               <option value="">Select TF</option>
-              {TIMEFRAMES.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
+              {TIMEFRAMES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
 
@@ -136,11 +111,9 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Session *
             </label>
-            <select value={session} onChange={(e) => setSession(e.target.value)} style={FIELD_STYLE} required>
+            <select value={session} onChange={(e) => setSession(e.target.value)} style={{ ...FIELD_STYLE }} required>
               <option value="">Select session</option>
-              {SESSIONS.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
+              {SESSIONS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
 
@@ -148,10 +121,8 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Your Bias
             </label>
-            <select value={bias} onChange={(e) => setBias(e.target.value)} style={FIELD_STYLE}>
-              {BIASES.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
+            <select value={bias} onChange={(e) => setBias(e.target.value)} style={{ ...FIELD_STYLE }}>
+              {BIASES.map((b) => <option key={b} value={b}>{b}</option>)}
             </select>
           </div>
         </div>
@@ -161,11 +132,8 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Paste ChatGPT Chart Analysis *
             </label>
-            <span
-              className="text-xs"
-              style={{ color: analysis.length < 100 ? '#EF4444' : 'var(--text-muted)' }}
-            >
-              {analysis.length} / 100 min chars
+            <span className="text-xs" style={{ color: analysis.length < MIN_ANALYSIS_CHARS ? '#EF4444' : 'var(--text-muted)' }}>
+              {analysis.length} / {MIN_ANALYSIS_CHARS} min chars
             </span>
           </div>
           <textarea
@@ -176,14 +144,14 @@ export default function PredictorPage() {
             className="w-full rounded-lg px-4 py-3 text-sm resize-none focus:outline-none transition-colors"
             style={{
               background: 'var(--bg-elevated)',
-              border: `1px solid ${analysis.length >= 100 ? 'var(--border)' : 'var(--border)'}`,
+              border: '1px solid var(--border)',
               color: 'var(--text-primary)',
             }}
             onFocus={(e) => { e.target.style.borderColor = '#3B82F6' }}
             onBlur={(e) => { e.target.style.borderColor = 'var(--border)' }}
           />
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Go to ChatGPT → upload your chart screenshot → use the analysis prompt from the workflow guide → paste the result here
+            Go to ChatGPT → upload your chart screenshot → use the analysis prompt → paste the result here
           </p>
         </div>
 
@@ -192,9 +160,7 @@ export default function PredictorPage() {
           disabled={!canSubmit}
           className="w-full py-3.5 rounded-xl font-semibold text-sm transition-all"
           style={{
-            background: canSubmit
-              ? 'linear-gradient(135deg, #22C55E, #16A34A)'
-              : 'var(--bg-elevated)',
+            background: canSubmit ? 'linear-gradient(135deg, #22C55E, #16A34A)' : 'var(--bg-elevated)',
             color: canSubmit ? '#000' : 'var(--text-muted)',
             cursor: canSubmit ? 'pointer' : 'not-allowed',
             border: `1px solid ${canSubmit ? 'transparent' : 'var(--border)'}`,
@@ -207,9 +173,7 @@ export default function PredictorPage() {
           <p className="text-xs text-center" style={{ color: 'var(--text-muted)' }}>
             {!pair || !timeframe || !session
               ? 'Select pair, timeframe, and session to continue'
-              : analysis.length < 100
-              ? `Add ${100 - analysis.length} more characters to your analysis`
-              : ''}
+              : `Add ${MIN_ANALYSIS_CHARS - analysis.length} more characters to your analysis`}
           </p>
         )}
       </form>
@@ -224,10 +188,8 @@ export default function PredictorPage() {
         </div>
       )}
 
-      {/* Loading skeleton */}
       {loading && <LoadingSkeleton />}
 
-      {/* Prediction result */}
       {prediction && !loading && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -247,7 +209,6 @@ export default function PredictorPage() {
         </div>
       )}
 
-      {/* How it works — shown when no prediction yet */}
       {!prediction && !loading && (
         <div className="card p-6 space-y-4">
           <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>

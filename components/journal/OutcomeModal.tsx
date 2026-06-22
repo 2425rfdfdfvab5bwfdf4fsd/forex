@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { TradeOutcome } from '@/lib/types'
+import { OUTCOME_STYLES } from '@/lib/constants'
 
 interface Props {
   entryId: string
@@ -10,12 +11,12 @@ interface Props {
   onSave: (outcome: TradeOutcome, notes: string) => void
 }
 
-const OUTCOMES: { value: TradeOutcome; label: string; color: string; bg: string }[] = [
-  { value: 'WIN', label: 'Win', color: '#22C55E', bg: 'rgba(34,197,94,0.15)' },
-  { value: 'LOSS', label: 'Loss', color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
-  { value: 'BREAKEVEN', label: 'Break-even', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-  { value: 'PENDING', label: 'Still Open', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)' },
-  { value: 'MISSED', label: 'Missed', color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)' },
+const OUTCOME_OPTIONS: { value: TradeOutcome; label: string }[] = [
+  { value: 'WIN',       label: 'Win' },
+  { value: 'LOSS',      label: 'Loss' },
+  { value: 'BREAKEVEN', label: 'Break-even' },
+  { value: 'PENDING',   label: 'Still Open' },
+  { value: 'MISSED',    label: 'Missed' },
 ]
 
 export default function OutcomeModal({ currentOutcome, currentNotes, onClose, onSave }: Props) {
@@ -48,20 +49,24 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
             Outcome
           </label>
           <div className="grid grid-cols-2 gap-2">
-            {OUTCOMES.map((o) => (
-              <button
-                key={o.value}
-                onClick={() => setOutcome(o.value)}
-                className="py-2.5 px-4 rounded-lg text-sm font-medium transition-all border"
-                style={{
-                  color: outcome === o.value ? o.color : 'var(--text-secondary)',
-                  background: outcome === o.value ? o.bg : 'var(--bg-elevated)',
-                  borderColor: outcome === o.value ? o.color + '60' : 'var(--border)',
-                }}
-              >
-                {o.label}
-              </button>
-            ))}
+            {OUTCOME_OPTIONS.map(({ value, label }) => {
+              const style = OUTCOME_STYLES[value]
+              const isActive = outcome === value
+              return (
+                <button
+                  key={value}
+                  onClick={() => setOutcome(value)}
+                  className="py-2.5 px-4 rounded-lg text-sm font-medium transition-all border"
+                  style={{
+                    color: isActive ? style.color : 'var(--text-secondary)',
+                    background: isActive ? style.bg : 'var(--bg-elevated)',
+                    borderColor: isActive ? `${style.color}60` : 'var(--border)',
+                  }}
+                >
+                  {label}
+                </button>
+              )
+            })}
           </div>
         </div>
 
@@ -86,7 +91,7 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
         <div className="flex gap-3 pt-1">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-lg text-sm font-medium border"
+            className="flex-1 py-2.5 rounded-lg text-sm font-medium"
             style={{
               background: 'transparent',
               border: '1px solid var(--border)',

@@ -30,7 +30,7 @@ export default function LoadingSkeleton() {
             <div key={i} className="space-y-3">
               <div className="skeleton h-3 w-28 rounded" />
               {[...Array(4)].map((_, j) => (
-                <div key={j} className="skeleton h-4 rounded" style={{ width: `${70 + Math.random() * 30}%` }} />
+                <div key={j} className="skeleton h-4 rounded" style={{ width: `${70 + (j * 7) % 30}%` }} />
               ))}
             </div>
           ))}

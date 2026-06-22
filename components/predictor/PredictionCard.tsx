@@ -1,5 +1,6 @@
 'use client'
 import { Prediction } from '@/lib/types'
+import { DIRECTION_STYLES, CONFIDENCE_STYLES } from '@/lib/constants'
 
 interface Props {
   prediction: Prediction
@@ -7,39 +8,6 @@ interface Props {
   timeframe: string
   onSave: () => void
   saved: boolean
-}
-
-const DIRECTION_STYLES = {
-  BUY: {
-    bg: 'rgba(34,197,94,0.12)',
-    border: '#22C55E',
-    color: '#22C55E',
-    dot: '#22C55E',
-    label: 'BUY',
-    icon: '▲',
-  },
-  SELL: {
-    bg: 'rgba(239,68,68,0.12)',
-    border: '#EF4444',
-    color: '#EF4444',
-    dot: '#EF4444',
-    label: 'SELL',
-    icon: '▼',
-  },
-  'NO TRADE': {
-    bg: 'rgba(107,114,128,0.12)',
-    border: '#6B7280',
-    color: '#9CA3AF',
-    dot: '#6B7280',
-    label: 'NO TRADE',
-    icon: '—',
-  },
-}
-
-const CONFIDENCE_STYLES = {
-  HIGH: { color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', label: 'HIGH' },
-  MEDIUM: { color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', label: 'MEDIUM' },
-  LOW: { color: '#EAB308', bg: 'rgba(234,179,8,0.12)', label: 'LOW' },
 }
 
 function Badge({ label, color, bg }: { label: string; color: string; bg: string }) {
@@ -86,33 +54,22 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
   const isNoTrade = prediction.direction === 'NO TRADE'
 
   return (
-    <div
-      className="card overflow-hidden"
-      style={{ borderColor: dir.border }}
-    >
+    <div className="card overflow-hidden" style={{ borderColor: dir.border }}>
       {/* Header */}
       <div
         className="px-6 py-5 flex items-center justify-between"
         style={{ background: dir.bg, borderBottom: `1px solid ${dir.border}30` }}
       >
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold" style={{ color: dir.color }}>
-              {dir.icon} {dir.label}
-            </span>
-          </div>
-          <div
-            className="h-6 w-px"
-            style={{ background: 'var(--border)' }}
-          />
+          <span className="text-2xl font-bold" style={{ color: dir.color }}>
+            {dir.icon} {dir.label}
+          </span>
+          <div className="h-6 w-px" style={{ background: 'var(--border)' }} />
           <Badge label={`${conf.label} CONFIDENCE`} color={conf.color} bg={conf.bg} />
         </div>
 
         <div className="flex items-center gap-3">
-          <span
-            className="mono text-sm font-medium"
-            style={{ color: 'var(--text-secondary)' }}
-          >
+          <span className="mono text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
             {pair} · {timeframe}
           </span>
           {!isNoTrade && (
@@ -134,7 +91,6 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
       </div>
 
       {isNoTrade ? (
-        /* NO TRADE layout */
         <div className="p-6 space-y-4">
           <Section title="Why No Trade">
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -148,9 +104,8 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
           )}
         </div>
       ) : (
-        /* BUY / SELL layout */
         <div className="p-6 space-y-6">
-          {/* Price levels grid */}
+          {/* Price levels */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="card-elevated p-4 space-y-1">
               <p className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
@@ -173,10 +128,7 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
               </p>
             </div>
 
-            <div
-              className="card-elevated p-4 space-y-1 col-span-2 md:col-span-2 grid grid-cols-3 gap-3"
-              style={{ background: 'transparent', border: 'none', padding: 0 }}
-            >
+            <div className="col-span-2 grid grid-cols-3 gap-3">
               {[
                 { label: 'TP1', price: prediction.tp1, pips: prediction.tp1Pips, rr: prediction.tp1RR },
                 { label: 'TP2', price: prediction.tp2, pips: prediction.tp2Pips, rr: prediction.tp2RR },
@@ -197,12 +149,8 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
             </div>
           </div>
 
-          <div
-            className="border-t"
-            style={{ borderColor: 'var(--border)' }}
-          />
+          <div className="border-t" style={{ borderColor: 'var(--border)' }} />
 
-          {/* Confluence, Reasoning, Risk */}
           <div className="grid md:grid-cols-3 gap-6">
             <Section title="Confluence Factors">
               <BulletList items={prediction.confluenceFactors} />
