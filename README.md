@@ -112,3 +112,4 @@ npm run lint      # ESLint
 | 2 — Accounts | Planned | Auth + PostgreSQL journal + win rate dashboard |
 | 3 — Direct upload | Planned | Upload chart image directly, skip ChatGPT step |
 # forex
+# forex
