@@ -3,6 +3,7 @@
 > Risk management is more important than any entry strategy.
 > The best traders are the ones who manage risk perfectly — not the ones who find perfect entries.
 > Your job is not to make money on every trade. Your job is to survive long enough for your edge to play out.
+> Source: Proprietary course notes + BabyPips School of Pipsology (Position Sizing, Risk-Reward)
 
 ---
 
@@ -10,6 +11,8 @@
 
 ### Why Risk Management Comes Before Everything Else
 Professional traders are in the business of managing RISK, not chasing profits. Every decision — entry, position size, stop placement, trade management — is a risk decision first. The moment you start thinking about how much you'll make before thinking about how much you'll lose, you've already compromised your trading.
+
+BabyPips states it plainly: **"Proper position sizing is THE single most important skill a forex trader should have."** It determines whether you survive to trade another day, and it keeps you from blowing your account on a single setup.
 
 **The fundamental truth**: You cannot know which trade will win. The outcome of any single trade is random within a framework that has a probabilistic edge over a series of trades. What you CAN control is:
 - How much you risk per trade
@@ -29,6 +32,27 @@ Capital is your tool. Without it, you have no trades. Without trades, your edge 
 - **Prop firm / funded account**: Typically 0.5–1% per trade (depends on firm's daily drawdown limit)
 - **Never exceed 2% per trade** regardless of how confident you feel
 - **Scaling rule**: As your account grows, your PERCENTAGE stays the same — the dollar amount scales with it
+
+### BabyPips Position Size Formula
+```
+Position Size (lots) = (Account Risk in $) ÷ (Stop Loss in pips × Pip Value per lot)
+```
+
+**Step-by-step example**:
+- Account size: $10,000
+- Risk per trade: 1% = $100
+- Stop loss: 20 pips
+- Pip value (EUR/USD standard lot): $10 per pip
+- Position Size = $100 ÷ (20 × $10) = $100 ÷ $200 = **0.5 lots (mini lot)**
+
+**Why this formula matters**: Your stop loss placement (driven by structure) determines your position size — NOT the other way around. Never widen your stop to accommodate a larger position. Set your structural stop first, then calculate size.
+
+### Pip Value Calculations (BabyPips Reference)
+| Pair Type | Pip Value (per standard lot, USD account) |
+|-----------|------------------------------------------|
+| USD/XXX (e.g. USD/JPY) | ~$10 per pip |
+| XXX/USD (e.g. EUR/USD) | ~$10 per pip |
+| Cross pairs (e.g. EUR/GBP) | Varies — calculate via broker |
 
 ### Prop Firm Risk Calculation (Critical Formula)
 If you take multiple trades per day, you must divide your max daily loss across all expected trades:
@@ -77,7 +101,45 @@ After 20+ trades, review your average R per trade. If your win rate is 40% but y
 
 ---
 
-## 4. STOP LOSS PLACEMENT
+## 4. RISK-REWARD RATIO (BabyPips + Advanced Framework)
+
+### What Is Risk-Reward Ratio?
+- Risk-reward ratio compares the potential profit of a trade to its potential loss
+- A 1:2 RR means: for every $1 you risk, you expect to gain $2
+- BabyPips: "Risking $1 to make $1 (1:1) means you must win 50%+ just to break even after spread costs"
+
+### Minimum R:R Requirements by Entry Quality
+
+| Confluence Score | Minimum R:R | Position Size |
+|-----------------|-------------|--------------|
+| HIGH (6+ factors) | 1:2 or better | Full size (1–2% risk) |
+| MEDIUM (4–5 factors) | 1:2 or better | Standard size (1% risk) |
+| LOW (2–3 factors) | 1:3 minimum | Half size (0.5% risk) |
+| Below threshold | — | NO TRADE |
+
+### The R:R Math (BabyPips Verified)
+- A strategy with 40% win rate needs average R:R of at least 1:1.5 to break even
+- A strategy with 50% win rate breaks even at exactly 1:1
+- The TARGET for profitable trading: 40–50% win rate with 1:2.5–1:3 average R:R = strongly profitable
+- You do NOT need a high win rate — you need consistently good R:R with discipline
+
+### Minimum Win Rate Required at Different R:R Ratios
+| Risk:Reward | Minimum Win Rate to Break Even |
+|-------------|-------------------------------|
+| 1:1 | 50% |
+| 1:2 | 33% |
+| 1:3 | 25% |
+| 1:4 | 20% |
+
+**Insight**: At 1:3 R:R you only need to WIN 1 in 4 trades to break even. This is why high R:R trades are so powerful — they require far less accuracy.
+
+### Never Enter a Trade Where TP Is Blocked
+- Identify ALL key levels between your entry and your target
+- If there is a major resistance level (for buys) or support level (for sells) that sits BEFORE your TP at less than 1:1 distance → do not take the trade
+
+---
+
+## 5. STOP LOSS PLACEMENT
 
 ### The Only Valid Stop Loss Rule
 **Your stop loss must be placed at the level where your trade IDEA IS WRONG — the structural invalidation point.**
@@ -100,9 +162,14 @@ For SELL trades: SL = Swing High + Buffer (3-5 pips or nearest structure above)
 3. Never put a mental stop loss instead of a hard stop — emotions WILL cause you to hold longer than planned
 4. Never place your stop exactly at a swing low/high — always add a buffer (price wicks through these levels frequently)
 
+### Spread Awareness on Stop Loss
+- Remember that spread widens during news events and low-liquidity periods (Asian session)
+- Add extra buffer to your stop during high-impact news if you are in a trade
+- Tighter spreads during London/NY overlap = more precise stop placement possible
+
 ---
 
-## 5. TAKE PROFIT STRATEGY
+## 6. TAKE PROFIT STRATEGY
 
 ### Multiple Take Profit Levels (TP1, TP2, TP3)
 
@@ -131,29 +198,6 @@ For SELL trades: SL = Swing High + Buffer (3-5 pips or nearest structure above)
 
 ---
 
-## 6. RISK-REWARD (R:R) RULES
-
-### Minimum R:R Requirements by Entry Quality
-
-| Confluence Score | Minimum R:R | Position Size |
-|-----------------|-------------|--------------|
-| HIGH (6+ factors) | 1:2 or better | Full size (1–2% risk) |
-| MEDIUM (4–5 factors) | 1:2 or better | Standard size (1% risk) |
-| LOW (2–3 factors) | 1:3 minimum | Half size (0.5% risk) |
-| Below threshold | — | NO TRADE |
-
-### The R:R Math
-- A strategy with 40% win rate needs average R:R of at least 1:1.5 to break even
-- A strategy with 50% win rate breaks even at exactly 1:1
-- The TARGET for profitable trading: 40–50% win rate with 1:2.5–1:3 average R:R = strongly profitable
-- You do NOT need a high win rate — you need consistently good R:R with discipline
-
-### Never Enter a Trade Where TP Is Blocked
-- Identify ALL key levels between your entry and your target
-- If there is a major resistance level (for buys) or support level (for sells) that sits BEFORE your TP at less than 1:1 distance → do not take the trade
-
----
-
 ## 7. TRADE MANAGEMENT — ONCE IN THE TRADE
 
 ### Three Simple Actions Available
@@ -173,7 +217,29 @@ For SELL trades: SL = Swing High + Buffer (3-5 pips or nearest structure above)
 
 ---
 
-## 8. FUNDED ACCOUNT / PROP FIRM SPECIFIC RULES
+## 8. LEVERAGE RISK (BabyPips Warning)
+
+### Why Low Leverage Keeps You Alive
+- BabyPips: "Low leverage allows new forex traders to survive"
+- High leverage amplifies BOTH wins AND losses — a 2% move against you at 50:1 leverage = 100% loss
+- Most retail traders who blow accounts do so because of excessive leverage, not bad entries
+- **Recommended effective leverage for new traders**: 5:1 to 10:1 — regardless of what the broker offers
+
+### Effective Leverage Formula
+```
+Effective Leverage = (Total value of open positions) ÷ (Account equity)
+```
+- If you have a $10,000 account and open $50,000 worth of positions → 5:1 effective leverage ✓
+- If you have a $10,000 account and open $500,000 of positions → 50:1 effective leverage ✗ (dangerous)
+
+### Leverage and Margin Call Risk
+- The closer your positions are to using all your margin, the closer you are to a margin call
+- Rule: Never use more than 20–25% of your available margin at any one time
+- Margin calls happen fast — a sudden news spike can wipe an over-leveraged account in minutes
+
+---
+
+## 9. FUNDED ACCOUNT / PROP FIRM SPECIFIC RULES
 
 ### Daily Drawdown Management
 - Know your firm's daily drawdown limit (typically 3–5%)
@@ -186,13 +252,6 @@ For SELL trades: SL = Swing High + Buffer (3-5 pips or nearest structure above)
 2. **Greed**: Oversizing, skipping TP levels, hoping for more, removing stops → causes large single losses that damage the account
 3. **Overconfidence (Euphoria)**: After a winning streak, believing nothing can go wrong → most dangerous state. Leads to oversizing, removing stops, and one catastrophic loss that wipes out weeks of gains.
 
-### The Euphoria Warning
-When you find yourself feeling like "nothing can go wrong" after a string of wins:
-- That specific feeling is your signal to be MORE conservative, not less
-- Check: Am I following my normal sizing? Am I requiring my normal confluence? Are my stops in place?
-- Professional traders operate at "normal confidence" — not fear, not euphoria. The goal is emotional flatness.
-- **The danger**: Euphoric traders oversize → market makes a small move against them → tiny move causes massive loss relative to their inflated position → they go from euphoria to panic in seconds → they freeze → they hold the losing trade → it compounds
-
 ### Daily Rules for Funded Accounts
 - Maximum trades per day: know your number and stick to it
 - If you hit your daily loss limit: done for the day — close the platform
@@ -201,7 +260,7 @@ When you find yourself feeling like "nothing can go wrong" after a string of win
 
 ---
 
-## 9. WHAT TO LOOK FOR IN CHART ANALYSIS
+## 10. WHAT TO LOOK FOR IN CHART ANALYSIS
 
 ### Questions to Ask Before Every Trade
 1. What is the higher timeframe trend? (D1, H4) — Is my trade aligned with it?
@@ -218,7 +277,7 @@ When you find yourself feeling like "nothing can go wrong" after a string of win
 
 ---
 
-## 10. EXPECTANCY — THE MATHEMATICAL FOUNDATION OF EDGE
+## 11. EXPECTANCY — THE MATHEMATICAL FOUNDATION OF EDGE
 
 ### The Expectancy Formula
 ```

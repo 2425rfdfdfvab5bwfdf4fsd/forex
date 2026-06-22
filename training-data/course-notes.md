@@ -1,6 +1,54 @@
 # Trading Course Notes — AI Knowledge Base
 
-> Built from 6 complete trading courses. This is the AI's full knowledge base for generating predictions.
+> Built from 6 complete trading courses + BabyPips School of Pipsology.
+> This is the AI's full knowledge base for generating predictions.
+
+---
+
+## 0. FOREX FUNDAMENTALS (BabyPips School of Pipsology)
+
+### What Is Forex?
+- Forex (foreign exchange) is the simultaneous buying of one currency and selling of another
+- Traded in **currency pairs** — e.g., EUR/USD means you buy Euros and sell US Dollars
+- The forex market is the largest financial market in the world (~$7.5 trillion daily volume)
+- It operates 24 hours a day, 5 days a week across overlapping global sessions
+
+### Currency Pair Types
+- **Major Pairs**: Always include USD on one side. Highest liquidity, tightest spreads.
+  - EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, NZD/USD
+- **Minor Pairs (Crosses)**: Do NOT include USD. Slightly wider spreads.
+  - EUR/GBP, GBP/JPY, EUR/JPY, AUD/JPY, GBP/AUD, EUR/AUD
+- **Exotic Pairs**: One major + one emerging market currency. Wide spreads, lower liquidity.
+  - USD/TRY, USD/ZAR, EUR/HUF — avoid for beginners
+
+### What Is a Pip?
+- A **pip** is the smallest standard price movement in a currency pair
+- Most pairs: pip = 0.0001 (4th decimal place) — e.g., EUR/USD moves from 1.1050 → 1.1051 = 1 pip
+- JPY pairs: pip = 0.01 (2nd decimal place) — e.g., USD/JPY moves from 145.00 → 145.01 = 1 pip
+- **Pipette** = fractional pip = 1/10 of a pip (5th decimal on most pairs, 3rd on JPY)
+- Pip value depends on: (1) the pair traded, (2) lot size, (3) account currency
+
+### Lots and Position Sizing
+| Lot Type | Units of Base Currency | Typical Pip Value (USD account) |
+|----------|----------------------|--------------------------------|
+| Standard Lot | 100,000 units | ~$10 per pip |
+| Mini Lot | 10,000 units | ~$1 per pip |
+| Micro Lot | 1,000 units | ~$0.10 per pip |
+| Nano Lot | 100 units | ~$0.01 per pip |
+
+### Leverage and Margin
+- **Leverage** = borrowed capital from your broker to control a larger position
+- Example: 100:1 leverage → $1,000 controls $100,000 (one standard lot)
+- **Margin** = the deposit required to open a leveraged position
+- **Margin formula**: Margin = (Trade Size ÷ Leverage) × Price
+- **Critical rule**: High leverage = higher potential profit AND higher potential loss. Most professional traders use 10:1 or less effective leverage regardless of what the broker offers.
+- **Margin call**: Broker warning when your account equity falls below a minimum margin threshold — positions will be closed if you do not add funds
+
+### Bid, Ask, and Spread
+- **Bid** = the price brokers will BUY your base currency (price you can SELL at)
+- **Ask** = the price brokers will SELL the base currency to you (price you can BUY at)
+- **Spread** = Ask − Bid = the broker's fee on each trade
+- Tighter spread = lower transaction cost. Major pairs have the tightest spreads.
 
 ---
 
@@ -104,7 +152,43 @@ Market structure is the deadlift of trading — everything else (supply/demand, 
 
 ---
 
-## 4. MULTI-TIMEFRAME ANALYSIS (MTF) — MANDATORY APPROACH
+## 4. SUPPORT AND RESISTANCE (BabyPips Framework)
+
+### What Support and Resistance Actually Are
+- **Support** = a price level acting as a "floor" — buyers step in here and prevent further decline. Multiple touches = stronger.
+- **Resistance** = a price level acting as a "ceiling" — sellers step in here and prevent further advance. Multiple touches = stronger.
+- These levels form because traders have MEMORY — they remember what happened at a price level and react the same way next time.
+
+### How Support and Resistance Levels Form
+1. **Previous swing highs and lows**: The most important S/R — these are the "natural" levels the market has respected
+2. **Round numbers**: 1.1000, 1.2000, 150.00 — traders cluster orders at psychological round numbers
+3. **Previous closing prices at key levels**: Daily and weekly closes at significant levels
+4. **High volume zones**: Levels where massive volume was transacted in the past
+
+### Role Reversal — Support Becomes Resistance (and Vice Versa)
+- When price BREAKS through a support level with strong momentum, that level becomes the new RESISTANCE
+- When price BREAKS through a resistance level, that level becomes the new SUPPORT
+- This is called "role reversal" — it is one of the most reliable phenomena in technical analysis
+- Trading the role reversal (break and retest) is a high-probability strategy
+
+### Zones, Not Lines
+- Support and resistance are ZONES, not precise price lines
+- Price rarely respects an exact pip — it probes above/below before reversing
+- Draw S/R as a zone (a rectangle) rather than a line
+- The wider the zone, the less precise — but the more significant
+
+### Support and Resistance Cheat Sheet
+| Situation | Action |
+|-----------|--------|
+| Price approaching strong support | Look for bullish confirmation → BUY |
+| Price approaching strong resistance | Look for bearish confirmation → SELL |
+| Price breaks support with strong body close | Expect role reversal — resistance above → SELL on retest |
+| Price breaks resistance with strong body close | Expect role reversal — support below → BUY on retest |
+| Price between S/R with no key level nearby | DO NOT TRADE — mid-range |
+
+---
+
+## 5. MULTI-TIMEFRAME ANALYSIS (MTF) — MANDATORY APPROACH
 
 ### Why Top-Down Analysis Is Non-Negotiable
 Never trade a single timeframe in isolation. The higher timeframe ALWAYS governs the lower timeframe. Trading against the higher timeframe puts you on the wrong side of the market even when your lower timeframe entry looks perfect.
@@ -143,7 +227,41 @@ Never trade a single timeframe in isolation. The higher timeframe ALWAYS governs
 
 ---
 
-## 5. LIQUIDITY — THE FUEL THAT MOVES MARKETS
+## 6. FIBONACCI RETRACEMENT (BabyPips Framework)
+
+### The Key Fibonacci Levels
+- **23.6%** — shallow retracement; only relevant in very strong trends. Weak confluence alone.
+- **38.2%** — moderate retracement; more significant. Valid in trending markets with high momentum.
+- **50.0%** — not a true Fibonacci number but widely respected. Equilibrium point of a move.
+- **61.8%** — "Golden Ratio." The most powerful Fib level. Highest probability of reversal.
+- **78.6%** — deep retracement; used by some traders but risky without other confluence.
+
+### How to Draw Fibonacci Correctly
+1. Identify the current swing — a clear impulse move from swing LOW to swing HIGH (or HIGH to LOW)
+2. Click from the swing LOW to the swing HIGH for a bullish retracement setup (price pulled back)
+3. Click from the swing HIGH to the swing LOW for a bearish retracement setup
+4. The retracement levels are then your potential support/resistance levels
+
+### Fibonacci + Key Level Combination (Highest Probability)
+- Fib 61.8% aligns with a previous support/resistance level → **very high probability zone**
+- Fib 50–61.8% aligns with an order block → **extremely high confluence entry zone**
+- Fib 61.8% aligns with a fair value gap → **institutional order zone**
+- Fib levels alone are never enough — ALWAYS combine with structural context
+
+### Why Fibonacci Works
+- Fibonacci levels are self-fulfilling: the more traders watch them, the more orders cluster at those levels
+- Institutional traders use Fibonacci to identify zones where they can add to or initiate positions
+- The 50–61.8% zone represents optimal risk-to-reward for position entry in trend direction
+
+### When Fibonacci Fails (BabyPips Warning)
+- Fib levels are NOT foolproof — price does not always reverse at these levels
+- In very strong trending markets, price can blow through all Fib levels without pausing
+- Never use Fibonacci as a standalone tool — it must be combined with structural analysis
+- A Fib level that is NOT confirmed by any other technical factor should be ignored
+
+---
+
+## 7. LIQUIDITY — THE FUEL THAT MOVES MARKETS
 
 ### What Liquidity Actually Is
 Liquidity = orders (stop losses, take profits, buy stops, sell stops) sitting at specific price levels. 95% of market volume comes from institutional traders who need LARGE amounts of orders to fill their positions. They cannot get filled at one price level without moving the market — so they reach for areas where clusters of orders exist. This is why price is drawn to swing highs, swing lows, and obvious support/resistance levels.
@@ -186,11 +304,6 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
   3. Buy limit orders from manual "break-and-retest" traders just above the trendline
 - **Critical insight**: A trendline BREAK does not mean a trend REVERSAL. The trend is only reversed when external structure (swing highs/lows) is broken, not when a trendline is pierced.
 - **What actually happens**: Price sweeps above the trendline, collects all three layers of liquidity (traps sellers' stops + traps breakout buyers), then REVERSES back in the original trend direction
-- **How to use Trend Liquidity**:
-  - Do NOT trade off trendlines directly — they are liquidity magnets, not trade signals
-  - Look at the ACTUAL structural picture (swing highs and lows) first
-  - If structure says bearish and price is near a trendline from above → the trendline area is a supply zone + liquidity zone = high-confidence sell AFTER the sweep
-  - Use trendline liquidity to EXTEND targets: if your short target is near a trendline where buyers are clustered, price is highly likely to sweep through to hit those orders, giving you more TP distance
 
 #### Form 3: Range Liquidity (Swing Highs and Swing Lows)
 - Every swing high has buyers' stop losses sitting below the LOW that preceded it
@@ -199,11 +312,6 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
 - Inside a range: very little volume or transactions in the middle
 - Transactions cluster at the EXTREMES (breakout points) — swing highs and swing lows
 - **Pattern**: Sweep of low → strong reversal → price moves to sweep the high → strong reversal → repeat
-- **How to use Range Liquidity**:
-  1. Avoid trading if market is sweeping chaotically and you can't read the structure — stay out
-  2. Wait for a sweep of the low (or high) + a Change of Character in trend → enter in reversal direction
-  3. Target the opposing extreme of the range as your TP (the next pool of liquidity)
-  4. Example: Buy after sweep of equal lows + CHoCH → target equal highs above as TP
 
 ### Liquidity Summary Rules
 1. Price is a magnet for liquidity pools — it WILL reach them before reversing
@@ -214,7 +322,7 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
 
 ---
 
-## 6. KEY LEVELS — SUPPLY, DEMAND, AND S/R
+## 8. KEY LEVELS — SUPPLY, DEMAND, AND S/R
 
 ### How to Identify Strong S/R
 - Areas where price has reversed MULTIPLE times (more touches = more orders there = stronger)
@@ -238,7 +346,48 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
 
 ---
 
-## 7. ENTRY TECHNIQUES
+## 9. TECHNICAL INDICATORS (BabyPips Framework)
+
+### Moving Averages (MA)
+- A moving average smooths out random price "noise" so you can see the underlying trend direction
+- **Simple Moving Average (SMA)**: Adds up all closing prices over N periods and divides by N. Equal weight to all bars.
+- **Exponential Moving Average (EMA)**: Gives MORE weight to recent prices. Reacts faster than SMA to current price action.
+- **Common settings**: 20 EMA (short-term trend), 50 EMA (medium-term), 200 EMA (long-term/institutional level)
+
+#### Moving Average as Dynamic Support/Resistance
+- In an uptrend: the 20 or 50 EMA often acts as dynamic support — price bounces from it on pullbacks
+- In a downtrend: the 20 or 50 EMA acts as dynamic resistance — price rejects it on relief rallies
+- Price consistently closing ABOVE the 200 EMA = long-term bullish bias
+- Price consistently closing BELOW the 200 EMA = long-term bearish bias
+
+#### Moving Average Cross Signals
+- **Golden Cross**: 50 EMA crosses ABOVE 200 EMA → long-term bullish signal (used for bias, not direct entry)
+- **Death Cross**: 50 EMA crosses BELOW 200 EMA → long-term bearish signal
+- **Warning**: MA crosses are LAGGING indicators — use for bias confirmation, never as standalone entries
+
+### RSI (Relative Strength Index) — BabyPips + Advanced Usage
+- Measures momentum by comparing the magnitude of recent gains vs. recent losses
+- Standard setting: 14 periods. Oscillates between 0 and 100.
+- **Below 30**: Oversold. Selling pressure may be exhausting.
+- **Above 70**: Overbought. Buying pressure may be exhausting.
+- **Advanced usage (this app uses 35/65)**: Tighter thresholds filter out false signals in choppy markets.
+- **RSI Divergence**: Most powerful RSI signal — when price makes new high/low but RSI doesn't confirm it.
+  - Bullish divergence (price lower low, RSI higher low) = bearish momentum fading
+  - Bearish divergence (price higher high, RSI lower high) = bullish momentum fading
+
+### MACD (Moving Average Convergence Divergence)
+- Shows the relationship between two EMAs (typically 12 and 26 periods)
+- **MACD Line**: 12 EMA − 26 EMA
+- **Signal Line**: 9-period EMA of the MACD line
+- **Histogram**: Difference between MACD line and signal line
+- **Bullish signal**: MACD line crosses ABOVE signal line. Histogram moves from negative to positive.
+- **Bearish signal**: MACD line crosses BELOW signal line. Histogram moves from positive to negative.
+- **Use as confirmation only** — never as a standalone entry signal.
+- MACD crossover aligning with a structural key level = additional confluence point
+
+---
+
+## 10. ENTRY TECHNIQUES
 
 ### Entry Method 1: Structure Pullback + Confirmation
 1. Identify higher TF trend (HH/HL or LH/LL)
@@ -273,32 +422,49 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
 
 ---
 
-## 8. TRADING SESSIONS
+## 11. TRADING SESSIONS (BabyPips + ICT Framework)
+
+### The 3-Session System
+The forex market never closes during the week, but volume is NOT uniform. Trading occurs across three overlapping sessions:
+- Combined, London + New York + Singapore + Hong Kong = **75% of all global FX turnover**
+
+### Session Hours and Characteristics
+
+| Session | GMT Hours | Also Called | Best Pairs |
+|---------|-----------|-------------|------------|
+| Asian | 00:00–09:00 | Tokyo Session | JPY pairs, AUD/JPY, NZD/JPY |
+| London | 08:00–17:00 | European Session | EUR/USD, GBP/USD, EUR/GBP |
+| New York | 13:00–22:00 | North American | EUR/USD, GBP/USD, USD/JPY, Gold |
 
 ### Asian Session (00:00–08:00 GMT)
 - Low volatility, price often moves in a tight range
+- Often creates the HIGH or LOW for the following London/NY session
 - Use: identify the range boundaries that London will likely break
 - Avoid: trading EUR and GBP pairs — not enough movement to be reliable
+- JPY, AUD, and NZD pairs see better activity
 
 ### London Session (08:00–16:00 GMT)
 - Highest volatility for EUR, GBP, CHF pairs
 - Often sets the direction for the entire trading day
 - Prime entry window: **08:00–10:00 GMT** (first 2 hours of London open)
 - Most reliable signals form during this window
+- London frequently sweeps Asian session highs or lows to collect liquidity before trending
 
 ### New York Session (13:00–21:00 GMT)
 - High volatility for USD pairs: EUR/USD, GBP/USD, USD/JPY, Gold, indices
 - Prime entry window: **13:00–15:00 GMT** (NY open)
 - **London/NY Overlap (13:00–16:00 GMT)**: Highest volume period of the day — strongest and most reliable moves
+- NY often confirms or reverses the London direction
 
 ### Session Rules for Predictions
 - Best pairs for London: EUR/USD, GBP/USD, EUR/GBP, GBP/JPY, EUR/JPY
 - Best pairs for New York: EUR/USD, GBP/USD, USD/JPY, USD/CAD, XAU/USD (Gold)
 - Always factor session into confidence scoring — a signal in the right session = stronger
+- During Asian session for non-JPY pairs: confidence score should be reduced
 
 ---
 
-## 9. CONFLUENCE SCORING
+## 12. CONFLUENCE SCORING
 
 Count how many of these factors apply to determine confidence level:
 
@@ -323,7 +489,7 @@ Count how many of these factors apply to determine confidence level:
 
 ---
 
-## 10. FRACTAL NATURE OF MARKETS
+## 13. FRACTAL NATURE OF MARKETS
 
 Markets are fractal — the same impulse/pullback/continuation pattern repeats across EVERY timeframe.
 
@@ -339,7 +505,7 @@ If you see a valid setup on a higher timeframe, the SAME setup will appear on a 
 
 ---
 
-## 11. THE TRADING SUCCESS FORMULA
+## 14. THE TRADING SUCCESS FORMULA
 
 ```
 EDGE + RISK MANAGEMENT + DISCIPLINE = Consistent Profitability
