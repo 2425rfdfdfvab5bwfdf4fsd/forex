@@ -1,7 +1,7 @@
 # Trading Course Notes — AI Knowledge Base
 
-> Built from 6 complete trading courses + BabyPips School of Pipsology.
-> This is the AI's full knowledge base for generating predictions.
+> Built from 6 professional trading courses + BabyPips School of Pipsology (full curriculum).
+> This is the AI's complete knowledge base for generating structured trade predictions.
 
 ---
 
@@ -9,189 +9,260 @@
 
 ### What Is Forex?
 - Forex (foreign exchange) is the simultaneous buying of one currency and selling of another
-- Traded in **currency pairs** — e.g., EUR/USD means you buy Euros and sell US Dollars
+- Traded in **currency pairs** — e.g. EUR/USD means buying Euros while selling US Dollars
 - The forex market is the largest financial market in the world (~$7.5 trillion daily volume)
 - It operates 24 hours a day, 5 days a week across overlapping global sessions
+- No central exchange — it is a decentralised, over-the-counter (OTC) market
 
 ### Currency Pair Types
-- **Major Pairs**: Always include USD on one side. Highest liquidity, tightest spreads.
+- **Major Pairs**: Always include USD. Highest liquidity, tightest spreads.
   - EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, NZD/USD
-- **Minor Pairs (Crosses)**: Do NOT include USD. Slightly wider spreads.
+- **Minor Pairs (Crosses)**: No USD. Slightly wider spreads.
   - EUR/GBP, GBP/JPY, EUR/JPY, AUD/JPY, GBP/AUD, EUR/AUD
-- **Exotic Pairs**: One major + one emerging market currency. Wide spreads, lower liquidity.
-  - USD/TRY, USD/ZAR, EUR/HUF — avoid for beginners
+- **Exotic Pairs**: One major + one emerging market currency. Wide spreads, low liquidity.
+  - USD/TRY, USD/ZAR, EUR/HUF — avoid for precision trading
+
+### Currency Correlations (BabyPips Framework)
+- Correlations range from **-1 to +1** (the correlation coefficient)
+- **Positive correlation (+1)**: Pairs move in the same direction (e.g. EUR/USD and GBP/USD)
+- **Negative correlation (-1)**: Pairs move in opposite directions (e.g. EUR/USD and USD/CHF)
+- **No correlation (0)**: No discernible relationship between movements
+
+**Key correlations to know:**
+- EUR/USD is **positively correlated** with GBP/USD and AUD/USD
+- EUR/USD is **negatively correlated** with USD/CHF and USD/JPY
+- Gold (XAU/USD) is **positively correlated** with EUR/USD and negatively with USD/JPY
+
+**Why this matters for predictions:**
+- If EUR/USD and GBP/USD analysis agree (both show buys) → higher confidence in USD weakness theme
+- If you're bullish EUR/USD, you must be bearish USD/CHF by extension — never bet both directions on USD simultaneously
+- Correlation breaks down during major news events — do not rely on it during NFP, FOMC, CPI
 
 ### What Is a Pip?
 - A **pip** is the smallest standard price movement in a currency pair
-- Most pairs: pip = 0.0001 (4th decimal place) — e.g., EUR/USD moves from 1.1050 → 1.1051 = 1 pip
-- JPY pairs: pip = 0.01 (2nd decimal place) — e.g., USD/JPY moves from 145.00 → 145.01 = 1 pip
-- **Pipette** = fractional pip = 1/10 of a pip (5th decimal on most pairs, 3rd on JPY)
-- Pip value depends on: (1) the pair traded, (2) lot size, (3) account currency
+- Most pairs: pip = 0.0001 (4th decimal) — e.g. EUR/USD 1.1050 → 1.1051 = 1 pip
+- JPY pairs: pip = 0.01 (2nd decimal) — e.g. USD/JPY 145.00 → 145.01 = 1 pip
+- **Pipette** = fractional pip = 1/10th of a pip (5th decimal on most pairs, 3rd on JPY)
 
 ### Lots and Position Sizing
-| Lot Type | Units of Base Currency | Typical Pip Value (USD account) |
-|----------|----------------------|--------------------------------|
-| Standard Lot | 100,000 units | ~$10 per pip |
-| Mini Lot | 10,000 units | ~$1 per pip |
-| Micro Lot | 1,000 units | ~$0.10 per pip |
-| Nano Lot | 100 units | ~$0.01 per pip |
+| Lot Type | Units | Approx. Pip Value (USD account) |
+|----------|-------|--------------------------------|
+| Standard | 100,000 | ~$10/pip |
+| Mini | 10,000 | ~$1/pip |
+| Micro | 1,000 | ~$0.10/pip |
+| Nano | 100 | ~$0.01/pip |
 
 ### Leverage and Margin
-- **Leverage** = borrowed capital from your broker to control a larger position
-- Example: 100:1 leverage → $1,000 controls $100,000 (one standard lot)
+- **Leverage** = borrowed capital to control a larger position
+- 100:1 leverage → $1,000 controls $100,000 (one standard lot)
 - **Margin** = the deposit required to open a leveraged position
-- **Margin formula**: Margin = (Trade Size ÷ Leverage) × Price
-- **Critical rule**: High leverage = higher potential profit AND higher potential loss. Most professional traders use 10:1 or less effective leverage regardless of what the broker offers.
-- **Margin call**: Broker warning when your account equity falls below a minimum margin threshold — positions will be closed if you do not add funds
+- **Recommended effective leverage**: 5:1 to 10:1 for disciplined traders — regardless of broker maximum
+- Over-leveraging is the #1 cause of retail account blow-ups
 
-### Bid, Ask, and Spread
-- **Bid** = the price brokers will BUY your base currency (price you can SELL at)
-- **Ask** = the price brokers will SELL the base currency to you (price you can BUY at)
-- **Spread** = Ask − Bid = the broker's fee on each trade
-- Tighter spread = lower transaction cost. Major pairs have the tightest spreads.
+### Forex Order Types (BabyPips)
+- **Market Order**: Execute immediately at current best price. Subject to slippage.
+- **Limit Order**: Buy below current price / Sell above current price. Only fills at your specified price or better.
+- **Stop Order (Buy Stop / Sell Stop)**: Buy above current price / Sell below current price. Used for breakout entries.
+- **Stop-Limit Order**: A stop order that converts to a limit order when triggered — prevents slippage but may not fill.
+- **OCO (One-Cancels-Other)**: Two orders simultaneously — if one fills, the other cancels automatically.
+
+**Slippage**: When execution price differs from expected price. Worst during news events and low-liquidity periods. Always use limit orders for entries when possible to avoid slippage.
+
+### Trading Costs (BabyPips — Spreads, Swaps, Commissions)
+- **Spread**: Difference between Bid and Ask — the primary broker fee built into each trade
+- Typical spreads: EUR/USD 0.5–1.5 pips (ECN broker), wider on exotics and during news
+- **Commission**: Some brokers charge a fixed commission per lot instead of (or in addition to) spread
+- **Swap/Rollover**: Interest paid or earned for holding a position overnight
+  - Based on the interest rate differential between the two currencies in the pair
+  - Can be positive (you earn) or negative (you pay) depending on direction and pair
+  - JPY pairs: often pay positive swap on long positions due to Japan's near-zero rates
+- **Rule**: Always factor spread into your pip target — a 10-pip target with a 3-pip spread means only 7 pips of real profit
 
 ---
 
-## 1. HOW TO READ CANDLESTICKS
+## 1. FUNDAMENTAL ANALYSIS (BabyPips Framework)
+
+### What Is Fundamental Analysis?
+Fundamental analysis looks at the broader economic picture to forecast currency direction. It examines a country's economic indicators, central bank policy, political events, and social forces that affect supply and demand for currencies.
+
+**Key principle**: In the long run, currency prices are driven by economic fundamentals (growth, inflation, interest rates). In the short term, technical analysis governs price movement. Both are needed for high-confidence predictions.
+
+### The Most Important Economic Indicators
+
+#### 1. Interest Rate Decisions (Most Impactful)
+- Set by central banks (Fed, ECB, BOE, BOJ, RBA, etc.)
+- **Higher interest rates** → currency strengthens (attracts foreign capital seeking higher yield)
+- **Lower interest rates** → currency weakens (capital flows to higher-yielding alternatives)
+- It is not just the rate itself — it is the **expectation and forward guidance** that moves markets
+- "Buy the rumour, sell the fact": markets often price in rate changes weeks before the announcement
+
+#### 2. Non-Farm Payrolls (NFP) — US Employment
+- Released: First Friday of every month, 13:30 GMT
+- Impact: **Highest single-data-point impact** in the entire forex market
+- Measures the number of jobs added to the US economy (excluding farming sector)
+- **Better than expected** → USD strengthens. **Worse than expected** → USD weakens.
+- Volatility rule: Spreads widen dramatically around NFP. Avoid trading 15 minutes before or after unless experienced.
+
+#### 3. Consumer Price Index (CPI) — Inflation
+- Measures the change in price of a basket of consumer goods and services
+- **Rising CPI** = rising inflation → central bank may RAISE rates → currency strengthens
+- **Falling CPI** = disinflation → central bank may CUT rates → currency weakens
+- Core CPI (excludes food and energy) is watched more closely than headline CPI
+
+#### 4. Gross Domestic Product (GDP)
+- Measures the total economic output of a country
+- **Expanding GDP** = economic growth → currency tends to strengthen
+- **Contracting GDP** (two consecutive negative quarters = recession) → currency weakens
+- GDP is a lagging indicator — markets often price in the direction before official release
+
+#### 5. Unemployment Rate
+- High unemployment → weak economy → central bank pressure to lower rates → currency weakens
+- Low unemployment → tight labour market → inflationary pressure → rate hike expectations → currency strengthens
+
+#### 6. Retail Sales
+- Measures consumer spending, which drives 60–70% of most Western economies
+- Strong retail sales → consumer confidence → growth expectations → currency up
+
+#### 7. PMI (Purchasing Managers' Index)
+- Survey of business purchasing managers on new orders, production, employment
+- **Above 50** = economic expansion. **Below 50** = contraction.
+- Released monthly before GDP data — acts as an early GDP predictor
+
+### Central Banks — Who Controls the Currency
+| Currency | Central Bank | Acronym |
+|----------|-------------|---------|
+| USD | Federal Reserve | Fed / FOMC |
+| EUR | European Central Bank | ECB |
+| GBP | Bank of England | BOE |
+| JPY | Bank of Japan | BOJ |
+| AUD | Reserve Bank of Australia | RBA |
+| CAD | Bank of Canada | BOC |
+| CHF | Swiss National Bank | SNB |
+
+**FOMC Meetings**: The Federal Reserve's Open Market Committee meets 8 times per year to set US interest rates. These meetings cause the highest USD volatility of any scheduled event.
+
+### Carry Trade (BabyPips Framework)
+- A carry trade = borrow a **low-interest-rate currency** and invest in a **high-interest-rate currency** to earn the interest rate differential (IRD)
+- Example: Sell JPY (near-0% rate), Buy AUD (higher rate) → earn the daily swap on the position
+- Carry trades work in **low-volatility, trending environments** — they unwind violently during risk-off events
+- AUD/JPY and NZD/JPY are classic carry trade pairs
+- **Risk-on** environment = carry trades build (higher-yield currencies strengthen vs JPY, CHF)
+- **Risk-off** environment = carry trades unwind (JPY and CHF surge as safe havens)
+
+### News Trading Rules (BabyPips Recommended)
+1. **Check the economic calendar EVERY morning** before charting — know what is coming
+2. High-impact events = avoid new entries 30 minutes before and 15 minutes after the release
+3. If already in a trade when news hits → ensure your stop loss is in place and consider partial close
+4. Do NOT try to trade the exact moment of news — spreads spike, slippage is severe, direction is random in the first 60 seconds
+5. The best news-based trade is the **post-news continuation** — wait for the spike to resolve, then trade the new direction with technical confirmation
+
+---
+
+## 2. HOW TO READ CANDLESTICKS
 
 ### Candle Basics
-- **Green candle (Bullish)**: Opens at BOTTOM of body, closes at TOP — price went up during that period
-- **Red candle (Bearish)**: Opens at TOP of body, closes at BOTTOM — price went down during that period
-- **Upper wick**: The highest price reached during the period (buyers tried to push higher but got rejected)
-- **Lower wick**: The lowest price reached during the period (sellers tried to push lower but got rejected)
-- **Doji**: Very small body (open ≈ close) — buyers and sellers finished equal; represents indecision
+- **Green candle (Bullish)**: Opens at BOTTOM of body, closes at TOP — price went up
+- **Red candle (Bearish)**: Opens at TOP of body, closes at BOTTOM — price went down
+- **Upper wick**: The highest price reached — buyers tried to push higher but got rejected
+- **Lower wick**: The lowest price reached — sellers tried to push lower but got rejected
+- **Doji**: Very small body (open ≈ close) — indecision between buyers and sellers
 
 ### Candle Body Size = Momentum
-- **Large body** = strong momentum — price traveled far, one side dominated
-- **Small body** = weak momentum — little net movement, neither side winning
-- **Doji at a KEY LEVEL** = very significant reversal signal — at S/R or order block it signals trend exhaustion
-- **Doji in the middle of a range** = ignore — just means consolidation with no meaning
+- **Large body** = strong momentum — one side dominated entirely
+- **Small body** = weak momentum — neither side winning convincingly
+- **Doji at a KEY LEVEL** = very significant signal — trend exhaustion at S/R or order block
+- **Doji mid-range** = ignore — just means consolidation
 
-### Momentum GAIN Signals (trade WITH it, never against)
-- Candles growing LARGER each consecutive bar in trend direction = momentum accelerating
-- Tight price movement with NO wide swings in opposite direction = dominant side in full control
-- Multiple consecutive same-color candles = sustained directional pressure
+### Momentum GAIN Signals
+- Candles growing LARGER each consecutive bar = momentum accelerating
+- Tight price movement with NO wide swings in opposite direction = dominant side in control
+- Multiple consecutive same-colour candles = sustained directional pressure
 
-### Momentum LOSS Signals (warning — possible reversal)
-- Candles SHRINKING each bar in trend direction = momentum fading, reversal possible
-- **First opposite-color candle** appearing after a run of same-color candles = first sign sellers/buyers are stepping in
-- Wide swings suddenly appearing after previously tight price movement = dominant side losing control
-- Example: In a downtrend — big red → smaller red → smaller red → first green = sellers losing grip
+### Momentum LOSS Signals (Warning — Possible Reversal)
+- Candles SHRINKING each bar in trend direction = momentum fading
+- First opposite-colour candle after a run = sellers/buyers starting to step in
+- Wide swings suddenly appearing after tight movement = dominant side losing control
 
 ### Reading Trend From Candles
-- **Uptrend**: More green than red, price making Higher Highs and Higher Lows
-- **Downtrend**: More red than green, price making Lower Highs and Lower Lows
-- **Range/Indecision**: Mix of red and green candles moving sideways — wait for breakout
-
----
-
-## 2. TREND IDENTIFICATION AND TREND CHANGES
-
-### Uptrend (Bullish)
-- Series of Higher Highs (HH) and Higher Lows (HL)
-- Buyers in control — lean toward LONG entries on pullbacks to HL zones
-- Trend remains intact as long as price doesn't break below the last HL
-
-### Downtrend (Bearish)
-- Series of Lower Highs (LH) and Lower Lows (LL)
-- Sellers in control — lean toward SHORT entries on pullbacks to LH zones
-- Trend remains intact as long as price doesn't break above the last LH
-
-### Uptrend → Downtrend (3 Types)
-- **Type 1**: Direct — HH/HL pattern → price drops straight to a Lower Low → trend change confirmed
-- **Type 2**: Double confirmation — HH/HL → Lower Low forms → LH pullback → another LL breakout → full trend change
-- **Type 3**: Early signal — HH/HL → Lower High forms FIRST (without LL yet) → watch closely for confirmation
-
-### Downtrend → Uptrend (3 Types)
-- **Type 1**: Direct — LH/LL pattern → price breaks straight to a Higher High → trend change confirmed
-- **Type 2**: Double confirmation — LH/LL → Higher High forms → HL pullback → another HH breakout → full trend change
-- **Type 3**: Early signal — LH/LL → Higher Low forms FIRST (without HH yet) → watch closely for confirmation
-
-### Ranging/Sideways Market
-- Same highs and same lows — neither buyers nor sellers winning
-- Look for trades in BOTH directions from the extremes of the range
-- Expect range highs and lows to be swept before meaningful breakout occurs
+- **Uptrend**: More green than red, price making Higher Highs and Higher Lows (HH/HL)
+- **Downtrend**: More red than green, price making Lower Highs and Lower Lows (LH/LL)
+- **Range/Indecision**: Mix of colours moving sideways — wait for breakout
 
 ---
 
 ## 3. MARKET STRUCTURE — THE FOUNDATION OF ALL TRADING
 
-### Why Market Structure Is The Most Important Skill
-Market structure is the deadlift of trading — everything else (supply/demand, liquidity, entries, management) is built on top of it. If you map structure wrong, you will be on the wrong side of the market every time. Most losing traders are caught trading internal structure against external structure without realizing it.
+### The Three Market States (BabyPips + SMC)
+All markets spend most of their time in one of three states: **trending up**, **trending down**, or **ranging**. Identifying the state correctly is the foundation of all analysis.
 
-### Swing Highs and Swing Lows — Mechanical Definition
-- **Swing High** = the highest point that CAUSED a new swing low (the high that formed just before price broke lower)
-- **Swing Low** = the lowest point that CAUSED a new swing high (the low that formed just before price broke higher)
-- When a new BOS forms → look back and identify the lowest point that caused the break = new swing low
-- **Why this matters**: Traders zoom in too much and label internal lows/highs as swing points, causing them to trade against the real trend
+### Uptrend (Bullish) — Higher Highs and Higher Lows
+- Series of Higher Highs (HH) and Higher Lows (HL)
+- Buyers active, driving prices up and buying dips quickly
+- Trend remains valid as long as price doesn't break below the last HL
+- Lean toward LONG entries on pullbacks to HL zones
 
-### Break of Structure (BOS)
-- **Bullish BOS**: Price breaks AND closes ABOVE the last confirmed swing high → bullish trend confirmed, look for buys
-- **Bearish BOS**: Price breaks AND closes BELOW the last confirmed swing low → bearish trend confirmed, look for sells
-- Every BOS is followed by a pullback before the next leg — this is where you look for entries
-- BOS is more reliable than CHoCH — wait for BOS to confirm, don't just act on CHoCH
+### Downtrend (Bearish) — Lower Highs and Lower Lows
+- Series of Lower Highs (LH) and Lower Lows (LL)
+- Sellers in control — lean toward SHORT entries on rallies to LH zones
+- Trend valid as long as price doesn't break above the last LH
 
-### Change of Character (CHoCH)
-- CHoCH = the FIRST sign that the current trend may be turning
-- In a downtrend: first Higher High forms → CHoCH (not confirmed, just a warning)
-- In an uptrend: first Lower Low forms → CHoCH (not confirmed, just a warning)
-- Wait for BOS to confirm the CHoCH before entering — CHoCH alone can be a fakeout
+### Ranging/Sideways Market
+- Same highs and same lows — neither buyers nor sellers winning
+- Look for trades from BOTH extremes (buy from support, sell from resistance)
+- Expect range extremes to be swept before meaningful breakout
 
-### External Structure vs. Internal Structure (Critical Distinction)
-- **External Structure** = the major swing highs and lows on the HIGHER timeframe (Daily/H4) — defines the real trend
-- **Internal Structure** = all the price action happening BETWEEN those external swing points — minor sub-trends
-- **The trap**: Traders zoom in, see internal lower highs and lower lows, go short — then get stopped out because the external structure is actually BULLISH
-- **Rule**: NEVER trade internal structure against external structure. If Daily is bullish (HH/HL), all bearish moves on 15min are just internal corrections — do not short them
+### Break of Structure (BOS) and Change of Character (CHoCH)
+- **Bullish BOS**: Price closes ABOVE last confirmed swing high → bullish trend confirmed
+- **Bearish BOS**: Price closes BELOW last confirmed swing low → bearish trend confirmed
+- **CHoCH**: First warning sign of trend turning — not confirmed, just a signal to watch
+  - In downtrend: first Higher High = CHoCH (watch for BOS to confirm)
+  - In uptrend: first Lower Low = CHoCH (watch for BOS to confirm)
+- Wait for BOS to confirm CHoCH before entering — CHoCH alone can be a fakeout
+
+### External Structure vs. Internal Structure (Critical)
+- **External Structure** = major swing highs/lows on the HIGHER timeframe (Daily/H4) — defines the real trend
+- **Internal Structure** = price action BETWEEN those swing points — minor sub-trends
+- **The trap**: Traders zoom in, see internal lower highs/lows, go short — get stopped out because external structure is bullish
+- **Rule**: NEVER trade internal structure against external structure
 
 ### Strong vs. Weak Highs and Lows
-- **Strong High** = the high that CAUSED a bearish BOS — it has proven itself by breaking structure below it
-- **Weak High** = a high that has NOT yet caused a bearish BOS — price will likely come back and take it out
-- **Strong Low** = the low that CAUSED a bullish BOS — proven level
-- **Weak Low** = a low that has NOT yet caused a bullish BOS — likely to be swept
-- **Trading application**: After a bearish BOS, the correction forms a WEAK HIGH → anticipate price to sweep it before continuing down
+- **Strong High** = the high that CAUSED a bearish BOS — proven level, price will respect it
+- **Weak High** = has NOT caused a bearish BOS — price will likely return and take it out
+- **Strong Low** = caused a bullish BOS — proven support
+- **Weak Low** = has not caused a bullish BOS — likely to be swept
 
 ---
 
-## 4. SUPPORT AND RESISTANCE (BabyPips Framework)
+## 4. SUPPORT AND RESISTANCE
 
-### What Support and Resistance Actually Are
-- **Support** = a price level acting as a "floor" — buyers step in here and prevent further decline. Multiple touches = stronger.
-- **Resistance** = a price level acting as a "ceiling" — sellers step in here and prevent further advance. Multiple touches = stronger.
-- These levels form because traders have MEMORY — they remember what happened at a price level and react the same way next time.
+### What Support and Resistance Are
+- **Support** = a price "floor" — buyers step in, preventing further decline
+- **Resistance** = a price "ceiling" — sellers step in, preventing further advance
+- More touches = stronger level (more orders clustered there)
 
-### How Support and Resistance Levels Form
-1. **Previous swing highs and lows**: The most important S/R — these are the "natural" levels the market has respected
-2. **Round numbers**: 1.1000, 1.2000, 150.00 — traders cluster orders at psychological round numbers
-3. **Previous closing prices at key levels**: Daily and weekly closes at significant levels
-4. **High volume zones**: Levels where massive volume was transacted in the past
+### How S/R Forms
+1. Previous swing highs and lows — most important natural levels
+2. Round numbers: 1.1000, 1.2000, 150.00 (JPY) — psychological clusters
+3. Previous weekly/daily high and low closes
+4. High-volume zones from the past
 
-### Role Reversal — Support Becomes Resistance (and Vice Versa)
-- When price BREAKS through a support level with strong momentum, that level becomes the new RESISTANCE
-- When price BREAKS through a resistance level, that level becomes the new SUPPORT
-- This is called "role reversal" — it is one of the most reliable phenomena in technical analysis
-- Trading the role reversal (break and retest) is a high-probability strategy
+### Role Reversal — Broken S/R Swaps Roles
+- Broken support → becomes resistance (break-and-retest short opportunity)
+- Broken resistance → becomes support (break-and-retest long opportunity)
+- This is one of the most reliable and repeatable phenomena in all of technical analysis
 
-### Zones, Not Lines
-- Support and resistance are ZONES, not precise price lines
-- Price rarely respects an exact pip — it probes above/below before reversing
-- Draw S/R as a zone (a rectangle) rather than a line
-- The wider the zone, the less precise — but the more significant
-
-### Support and Resistance Cheat Sheet
+### S/R Cheat Sheet
 | Situation | Action |
 |-----------|--------|
-| Price approaching strong support | Look for bullish confirmation → BUY |
-| Price approaching strong resistance | Look for bearish confirmation → SELL |
-| Price breaks support with strong body close | Expect role reversal — resistance above → SELL on retest |
-| Price breaks resistance with strong body close | Expect role reversal — support below → BUY on retest |
-| Price between S/R with no key level nearby | DO NOT TRADE — mid-range |
+| Price at strong support | Look for bullish confirmation → BUY |
+| Price at strong resistance | Look for bearish confirmation → SELL |
+| Support breaks with strong body close | Role reversal → SELL on retest |
+| Resistance breaks with strong body close | Role reversal → BUY on retest |
+| Price mid-range, no key level nearby | NO TRADE |
 
 ---
 
-## 5. MULTI-TIMEFRAME ANALYSIS (MTF) — MANDATORY APPROACH
-
-### Why Top-Down Analysis Is Non-Negotiable
-Never trade a single timeframe in isolation. The higher timeframe ALWAYS governs the lower timeframe. Trading against the higher timeframe puts you on the wrong side of the market even when your lower timeframe entry looks perfect.
+## 5. MULTI-TIMEFRAME ANALYSIS (MTF) — MANDATORY
 
 ### Standard Timeframe Hierarchy
 | Trader Type | Narrative TF | Confirmation TF | Execution TF |
@@ -201,189 +272,179 @@ Never trade a single timeframe in isolation. The higher timeframe ALWAYS governs
 | Scalper | H4 / H1 | M15 | M5 / M1 |
 
 ### The 3-Step MTF Process
-1. **Daily/Weekly**: Establish macro trend. Mark external swing highs/lows. Identify bullish, bearish, or ranging. Mark major supply/demand zones. Calculate if price is in discount or premium (Fibonacci 50%).
-2. **H4**: Identify the active leg you are playing. Mark H4 swing high and swing low. Find H4 supply/demand zones within the daily leg. Confirm H4 is aligned with daily bias.
-3. **M15 (execution)**: Wait for CHoCH or BOS INSIDE the H4 zone to confirm entry. This is where you get in. ALL three timeframes must align.
+1. **Daily/Weekly**: Macro trend. Mark swing highs/lows. Identify bullish/bearish/ranging. Mark major S/D zones. Calculate Fibonacci discount/premium.
+2. **H4**: Active leg. H4 swing points. H4 S/D zones within daily leg. Confirm H4 aligns with daily.
+3. **M15 (execution)**: Wait for CHoCH or BOS inside the H4 zone. Enter only when all three TFs align.
 
 ### The Golden Alignment Rule
-- Daily BULLISH + H4 BULLISH + M15 gives bullish reversal signal at key level = **HIGH CONFIDENCE BUY**
-- If any timeframe contradicts → NO TRADE
-- Do not enter just because M15 looks good — check D1 and H4 first every time
+- Daily BULLISH + H4 BULLISH + M15 bullish reversal at key level = **HIGH CONFIDENCE BUY**
+- Any contradiction across timeframes → NO TRADE
 
-### Elliott Wave — Impulses and Corrections (Explains MTF Relationship)
-- Markets move in **impulses** (drives price in trend direction) and **corrections** (relief in opposite direction)
-- A bullish daily impulse CONTAINS bullish H4 impulses and bearish H4 corrections within it
-- A correction on the daily IS an impulse on the H4 — they are the same move, just viewed differently
-- **Practical application**: When daily is in a bullish correction (pulling back), H4 structure will show bearish internal structure — this is NORMAL, do not short. Instead look for H4 demand zones within the daily pullback to BUY
-
-### Discount vs. Premium Pricing (Fibonacci)
-- Draw Fibonacci from the current leg's swing LOW to swing HIGH
-- **Below 50%** = Discount zone → look for BUY opportunities in a bullish market
-- **Above 50%** = Premium zone → look for SELL opportunities in a bearish market
-- Equilibrium = exactly 50% (midpoint of the range)
-- **Highest probability entries**: 50–61.8% retracement in line with the higher TF trend
-- In a bullish daily leg: best buys are at 50–61.8% pullback in discount pricing
-- In a bearish daily leg: best sells are at 50–61.8% pullback in premium pricing
+### Elliott Wave — Impulses and Corrections
+- Markets move in **impulses** (trend direction) and **corrections** (counter-trend relief)
+- A bullish daily impulse CONTAINS bullish H4 impulses and bearish H4 corrections
+- When daily is in a bullish correction, H4 shows bearish internal structure — **this is NORMAL, do not short**
+- Look for H4 demand zones within the daily correction to BUY
 
 ---
 
-## 6. FIBONACCI RETRACEMENT (BabyPips Framework)
+## 6. FIBONACCI RETRACEMENT
 
-### The Key Fibonacci Levels
-- **23.6%** — shallow retracement; only relevant in very strong trends. Weak confluence alone.
-- **38.2%** — moderate retracement; more significant. Valid in trending markets with high momentum.
-- **50.0%** — not a true Fibonacci number but widely respected. Equilibrium point of a move.
-- **61.8%** — "Golden Ratio." The most powerful Fib level. Highest probability of reversal.
-- **78.6%** — deep retracement; used by some traders but risky without other confluence.
+### Key Levels
+- **23.6%** — shallow; valid only in very strong trends
+- **38.2%** — moderate; more significant retracement
+- **50.0%** — equilibrium; widely respected
+- **61.8%** — the Golden Ratio; highest probability reversal level
+- **78.6%** — deep; risky without strong confluence
 
-### How to Draw Fibonacci Correctly
-1. Identify the current swing — a clear impulse move from swing LOW to swing HIGH (or HIGH to LOW)
-2. Click from the swing LOW to the swing HIGH for a bullish retracement setup (price pulled back)
-3. Click from the swing HIGH to the swing LOW for a bearish retracement setup
-4. The retracement levels are then your potential support/resistance levels
+### How to Draw Correctly
+- Bullish retracement: click from swing LOW → swing HIGH
+- Bearish retracement: click from swing HIGH → swing LOW
 
-### Fibonacci + Key Level Combination (Highest Probability)
-- Fib 61.8% aligns with a previous support/resistance level → **very high probability zone**
-- Fib 50–61.8% aligns with an order block → **extremely high confluence entry zone**
-- Fib 61.8% aligns with a fair value gap → **institutional order zone**
-- Fib levels alone are never enough — ALWAYS combine with structural context
+### Fibonacci + Key Level Combinations (Highest Probability)
+- Fib 61.8% + previous S/R level → very high probability zone
+- Fib 50–61.8% + order block → extremely high confluence entry
+- Fib 61.8% + fair value gap → institutional order zone
 
-### Why Fibonacci Works
-- Fibonacci levels are self-fulfilling: the more traders watch them, the more orders cluster at those levels
-- Institutional traders use Fibonacci to identify zones where they can add to or initiate positions
-- The 50–61.8% zone represents optimal risk-to-reward for position entry in trend direction
-
-### When Fibonacci Fails (BabyPips Warning)
-- Fib levels are NOT foolproof — price does not always reverse at these levels
-- In very strong trending markets, price can blow through all Fib levels without pausing
-- Never use Fibonacci as a standalone tool — it must be combined with structural analysis
-- A Fib level that is NOT confirmed by any other technical factor should be ignored
+### Discount vs. Premium (ICT Framework)
+- **Below 50%** = Discount → look for BUY opportunities in bullish market
+- **Above 50%** = Premium → look for SELL opportunities in bearish market
+- Best entries: 50–61.8% retracement aligned with higher TF trend
 
 ---
 
-## 7. LIQUIDITY — THE FUEL THAT MOVES MARKETS
+## 7. LIQUIDITY — HOW INSTITUTIONS MOVE MARKETS
 
-### What Liquidity Actually Is
-Liquidity = orders (stop losses, take profits, buy stops, sell stops) sitting at specific price levels. 95% of market volume comes from institutional traders who need LARGE amounts of orders to fill their positions. They cannot get filled at one price level without moving the market — so they reach for areas where clusters of orders exist. This is why price is drawn to swing highs, swing lows, and obvious support/resistance levels.
-
-### The Stop Hunt Reality
-What retail traders call a "stop-loss hunt" is actually institutional order flow. Here is the mechanism:
-- Retail sellers sell at resistance → place stop losses ABOVE the resistance
-- Institutional buyers need a large amount of BUY orders to enter long positions
-- Price sweeps above resistance → retail stop losses (buy orders) are triggered
-- These triggered buy orders provide the liquidity for institutions to SELL into
-- Price reverses → retail sellers are stopped out + breakout buyers are also trapped
-- This is why obvious levels fail: they were always destinations for liquidity collection, not reversal zones
+### What Liquidity Is
+Liquidity = clusters of orders (stop losses, take profits, buy/sell stops) at price levels. Institutions need massive orders to fill positions — so they push price to WHERE orders cluster, triggering them to fill their own positions. This is why "stop hunts" happen at obvious levels.
 
 ### The 3 Forms of Liquidity
+1. **Equal Highs/Lows**: Multiple touches at same level = massive order pool → price sweeps through before reversing
+2. **Trendline Liquidity**: Retail traders clustering stops around trendlines → institutional sweep, then reversal
+3. **Range Liquidity**: Swing highs/lows constantly swept before reversals — the engine of range trading
 
-#### Form 1: Equal Highs and Equal Lows (Most Common — Focus Here First)
-- **Equal Highs** = resistance level with multiple touches at the same price
-  - Sellers selling at resistance have stop losses ABOVE the highs
-  - Breakout traders have buy stop orders ABOVE the highs waiting for breakout
-  - Result: massive pool of orders sitting just above the equal highs
-- **Equal Lows** = support level with multiple touches at the same price
-  - Buyers at support have stop losses BELOW the lows
-  - Breakout sellers have sell stop orders BELOW the lows
-  - Result: massive pool of orders sitting just below the equal lows
-
-**How to use Equal Highs and Equal Lows:**
-1. **Do NOT sell equal highs before the sweep** — you will get stopped out when price sweeps through to collect liquidity
-2. **Do NOT buy equal lows before the sweep** — same reason
-3. **Use equal highs as TARGETS** for long trades — price is magnetically drawn to them
-4. **Use equal lows as TARGETS** for short trades — price will trade down to fill them
-5. **Enter AFTER the sweep** — once price sweeps the level and a reversal confirmation forms, THAT is your entry (the institutional entry point)
-
-**Real example**: Equal lows acting as support → price sweeps below lows (stop hunt) → strong bullish candle forms → price reverses sharply upward → now target the equal highs above as your TP
-
-#### Form 2: Trend Liquidity (Trendlines)
-- Traditional retail traders draw trendlines and sell on retest or buy the breakout
-- This creates THREE layers of liquidity around trendlines:
-  1. Sellers retesting the trendline → their stop losses sit ABOVE the trendline
-  2. Buy stop orders from breakout traders waiting ABOVE the trendline
-  3. Buy limit orders from manual "break-and-retest" traders just above the trendline
-- **Critical insight**: A trendline BREAK does not mean a trend REVERSAL. The trend is only reversed when external structure (swing highs/lows) is broken, not when a trendline is pierced.
-- **What actually happens**: Price sweeps above the trendline, collects all three layers of liquidity (traps sellers' stops + traps breakout buyers), then REVERSES back in the original trend direction
-
-#### Form 3: Range Liquidity (Swing Highs and Swing Lows)
-- Every swing high has buyers' stop losses sitting below the LOW that preceded it
-- Every swing low has sellers' stop losses sitting above the HIGH that preceded it
-- Markets constantly SWEEP swing highs and swing lows before meaningful reversals
-- Inside a range: very little volume or transactions in the middle
-- Transactions cluster at the EXTREMES (breakout points) — swing highs and swing lows
-- **Pattern**: Sweep of low → strong reversal → price moves to sweep the high → strong reversal → repeat
-
-### Liquidity Summary Rules
-1. Price is a magnet for liquidity pools — it WILL reach them before reversing
-2. Never enter directly into an obvious liquidity level without waiting for the sweep
-3. After a sweep: wait for reversal confirmation (CHoCH, engulfing candle, BOS) then enter
-4. Use liquidity pools as high-confidence TARGETS — price will trade to them
-5. Never set TP at a liquidity pool — set it just BEFORE (price may react before fully sweeping)
+### Liquidity Rules
+1. Price is magnetically drawn to liquidity pools — it WILL reach them before reversing
+2. Never enter INTO an obvious liquidity level without waiting for the sweep
+3. After a sweep: wait for reversal confirmation (CHoCH, engulfing, BOS) then enter
+4. Use liquidity pools as high-confidence TARGETS for your TP levels
+5. Never set TP exactly at a liquidity pool — set it just BEFORE
 
 ---
 
-## 8. KEY LEVELS — SUPPLY, DEMAND, AND S/R
-
-### How to Identify Strong S/R
-- Areas where price has reversed MULTIPLE times (more touches = more orders there = stronger)
-- Previous weekly and daily highs/lows — highest concentration of stop losses and pending orders
-- Round psychological numbers: 1.0800, 1.0900, 1.1000, 150.00 on JPY pairs — many traders cluster orders here
-- 50% and 61.8% Fibonacci retracement levels — widely used = self-fulfilling concentration of orders
+## 8. KEY LEVELS — ORDER BLOCKS AND FAIR VALUE GAPS
 
 ### Order Blocks (Smart Money Concepts)
-- **Bullish Order Block**: The LAST BEARISH candle (or cluster of bearish candles) just before a strong, fast bullish impulse move
-- **Bearish Order Block**: The LAST BULLISH candle (or cluster of bullish candles) just before a strong, fast bearish impulse move
-- Why they work: This is where institutional traders originally placed their positions — price returns to allow them to add more
-- **Entry rule**: Wait for price to return to the OB zone → look for confirmation candle → enter with SL just beyond the OB
+- **Bullish OB**: The LAST bearish candle(s) before a strong bullish impulse move
+- **Bearish OB**: The LAST bullish candle(s) before a strong bearish impulse move
+- Why they work: institutional entry points — price returns for institutions to add to positions
+- Entry: wait for price to return to OB → confirmation candle → enter. SL just beyond the OB.
 
 ### Fair Value Gaps (FVG / Imbalance)
-- Three consecutive candles where the middle one moved so fast it left a price gap
-- **Bullish FVG**: Gap between candle 1's HIGH and candle 3's LOW (middle candle shot up)
-- **Bearish FVG**: Gap between candle 1's LOW and candle 3's HIGH (middle candle shot down)
-- Price tends to return to "fill" these gaps before continuing the trend
-- FVG inside an Order Block = extremely high-probability zone
-- **Note**: Not all FVGs get filled — in very strong trends, price may leave them unfilled and continue
+- Three consecutive candles where middle one moved so fast it left a price gap
+- **Bullish FVG**: Gap between candle 1's HIGH and candle 3's LOW
+- **Bearish FVG**: Gap between candle 1's LOW and candle 3's HIGH
+- Price tends to return to fill the gap before continuing the trend
+- FVG inside an Order Block = extremely high-probability entry zone
 
 ---
 
-## 9. TECHNICAL INDICATORS (BabyPips Framework)
+## 9. TECHNICAL INDICATORS
 
 ### Moving Averages (MA)
-- A moving average smooths out random price "noise" so you can see the underlying trend direction
-- **Simple Moving Average (SMA)**: Adds up all closing prices over N periods and divides by N. Equal weight to all bars.
-- **Exponential Moving Average (EMA)**: Gives MORE weight to recent prices. Reacts faster than SMA to current price action.
-- **Common settings**: 20 EMA (short-term trend), 50 EMA (medium-term), 200 EMA (long-term/institutional level)
+- **SMA** (Simple): Equal weight to all bars. Slower, less sensitive.
+- **EMA** (Exponential): More weight to recent bars. Faster, more responsive.
+- **20 EMA** = short-term trend direction
+- **50 EMA** = medium-term momentum
+- **200 EMA** = institutional line. Price above = long-term bullish. Below = long-term bearish.
 
-#### Moving Average as Dynamic Support/Resistance
-- In an uptrend: the 20 or 50 EMA often acts as dynamic support — price bounces from it on pullbacks
-- In a downtrend: the 20 or 50 EMA acts as dynamic resistance — price rejects it on relief rallies
-- Price consistently closing ABOVE the 200 EMA = long-term bullish bias
-- Price consistently closing BELOW the 200 EMA = long-term bearish bias
+#### Dynamic Support/Resistance from MAs
+- In uptrend: 20/50 EMA acts as dynamic support on pullbacks → bounce = bullish continuation
+- In downtrend: 20/50 EMA acts as dynamic resistance on rallies → rejection = bearish continuation
+- **Golden Cross**: 50 EMA crosses above 200 EMA → long-term bullish bias
+- **Death Cross**: 50 EMA crosses below 200 EMA → long-term bearish bias
+- MAs are **lagging** — use for bias, not as standalone entry signals
 
-#### Moving Average Cross Signals
-- **Golden Cross**: 50 EMA crosses ABOVE 200 EMA → long-term bullish signal (used for bias, not direct entry)
-- **Death Cross**: 50 EMA crosses BELOW 200 EMA → long-term bearish signal
-- **Warning**: MA crosses are LAGGING indicators — use for bias confirmation, never as standalone entries
-
-### RSI (Relative Strength Index) — BabyPips + Advanced Usage
-- Measures momentum by comparing the magnitude of recent gains vs. recent losses
-- Standard setting: 14 periods. Oscillates between 0 and 100.
-- **Below 30**: Oversold. Selling pressure may be exhausting.
-- **Above 70**: Overbought. Buying pressure may be exhausting.
-- **Advanced usage (this app uses 35/65)**: Tighter thresholds filter out false signals in choppy markets.
-- **RSI Divergence**: Most powerful RSI signal — when price makes new high/low but RSI doesn't confirm it.
-  - Bullish divergence (price lower low, RSI higher low) = bearish momentum fading
-  - Bearish divergence (price higher high, RSI lower high) = bullish momentum fading
+### RSI (Relative Strength Index)
+- Oscillates 0–100. Standard setting: 14 periods.
+- **Below 35**: Oversold — sellers may be exhausting
+- **Above 65**: Overbought — buyers may be exhausting
+- **Never use alone** — must coincide with structural key level
+- **RSI Divergence** (most powerful RSI signal):
+  - Bullish divergence: price makes LOWER low, RSI makes HIGHER low → bearish momentum fading
+  - Bearish divergence: price makes HIGHER high, RSI makes LOWER high → bullish momentum fading
+- **Hidden Divergence** (continuation signal — BabyPips):
+  - Bullish hidden divergence: price makes HIGHER low but RSI makes LOWER low → trend continues upward (buy on pullback)
+  - Bearish hidden divergence: price makes LOWER high but RSI makes HIGHER high → trend continues downward (sell on rally)
 
 ### MACD (Moving Average Convergence Divergence)
-- Shows the relationship between two EMAs (typically 12 and 26 periods)
-- **MACD Line**: 12 EMA − 26 EMA
-- **Signal Line**: 9-period EMA of the MACD line
-- **Histogram**: Difference between MACD line and signal line
-- **Bullish signal**: MACD line crosses ABOVE signal line. Histogram moves from negative to positive.
-- **Bearish signal**: MACD line crosses BELOW signal line. Histogram moves from positive to negative.
-- **Use as confirmation only** — never as a standalone entry signal.
-- MACD crossover aligning with a structural key level = additional confluence point
+- 12 EMA − 26 EMA = MACD line. 9-period EMA of MACD = signal line. Bar chart = histogram.
+- Histogram positive → positive to negative = bearish momentum shift
+- Histogram negative → negative to positive = bullish momentum shift
+- Use as CONFIRMATION only — never standalone
+- **MACD divergence** works the same as RSI divergence — same rules apply
+
+### Bollinger Bands (BabyPips Framework)
+- Created by John Bollinger. Three lines: Middle SMA (20) + Upper/Lower bands (±2 standard deviations)
+- **Bands contracting (squeeze)** = low volatility period → breakout coming (direction unknown until it happens)
+- **Bands expanding** = high volatility, strong trending move in progress
+- **Price touching/piercing upper band** in a strong uptrend = momentum candle, NOT reversal signal
+- **Price touching/piercing lower band** in a strong downtrend = momentum candle, NOT buy signal
+- **BB + RSI combination**: Price at upper band + RSI overbought at supply zone = high-confidence sell. Price at lower band + RSI oversold at demand zone = high-confidence buy.
+- **The Squeeze play**: When Bollinger Bands compress tightly + price consolidating → explosive breakout imminent → trade the breakout in the direction of the higher TF trend
+
+### Stochastic Oscillator (BabyPips)
+- Oscillates 0–100. Two lines: %K (fast) and %D (slow signal line). Default settings: 14, 3, 3.
+- **Below 20**: Oversold. **Above 80**: Overbought.
+- **Stochastic Cross** in oversold zone: %K crosses above %D below 20 → bullish signal
+- **Stochastic Cross** in overbought zone: %K crosses below %D above 80 → bearish signal
+- Most reliable when: stochastic signal forms at a key structural level (S/R, OB, Fibonacci)
+- **Stochastic divergence**: Same rules as RSI — price vs. oscillator divergence signals momentum exhaustion
+- Weakness: choppy/ranging markets produce many false signals — use with structure, not alone
+
+### ATR (Average True Range) (BabyPips — Welles Wilder)
+- Measures **volatility** (how much price moves per period), NOT direction
+- High ATR = high volatility (wide moves). Low ATR = low volatility (tight consolidation).
+- **ATR-based stop loss**: Multiply ATR by 1.5–2.0 → use this as your minimum stop distance
+  - Example: ATR = 15 pips → stop at 22–30 pips minimum to avoid being stopped by normal noise
+- **ATR and session**: ATR spikes during London open and NY open → use wider stops during these windows
+- Low ATR + Bollinger Band squeeze → breakout setup forming
+
+### Ichimoku Cloud (BabyPips Framework)
+A complete trading system in one indicator. Five components:
+| Component | Name | Calculation |
+|-----------|------|-------------|
+| Red line | Tenkan Sen (Turning) | (High + Low) ÷ 2 over 9 periods |
+| Blue line | Kijun Sen (Base) | (High + Low) ÷ 2 over 26 periods |
+| Green line | Chikou Span (Lagging) | Current close plotted 26 periods back |
+| Cloud top | Senkou Span A | (Tenkan + Kijun) ÷ 2, projected 26 periods forward |
+| Cloud bottom | Senkou Span B | (High + Low) ÷ 2 over 52 periods, projected 26 forward |
+
+**Ichimoku trade signals:**
+- Price **above the cloud** = bullish bias → only look for buys
+- Price **below the cloud** = bearish bias → only look for sells
+- Price **inside the cloud** = neutral/choppy → avoid trading
+- **Tenkan Sen crosses above Kijun Sen** (TK cross) above the cloud = bullish signal
+- **Tenkan Sen crosses below Kijun Sen** below the cloud = bearish signal
+- **Chikou Span above price** = bullish. Below price = bearish.
+- Most reliable on JPY pairs and Daily+ timeframes
+
+### Pivot Points (BabyPips)
+Daily pivot points = mathematical S/R levels calculated from the prior day's High, Low, and Close.
+
+**Standard pivot point formula:**
+```
+Pivot Point (PP) = (High + Low + Close) ÷ 3
+R1 = (2 × PP) − Low
+R2 = PP + (High − Low)
+S1 = (2 × PP) − High
+S2 = PP − (High − Low)
+```
+- **R1, R2** = resistance levels above PP
+- **S1, S2** = support levels below PP
+- Price above PP = bullish session bias. Below PP = bearish session bias.
+- PP + OB/FVG/Fibonacci alignment = extremely high-confluence S/R zone
+- Used by institutional desks and professional traders every single day — these levels matter
 
 ---
 
@@ -392,81 +453,96 @@ What retail traders call a "stop-loss hunt" is actually institutional order flow
 ### Entry Method 1: Structure Pullback + Confirmation
 1. Identify higher TF trend (HH/HL or LH/LL)
 2. Wait for price to pull back to key level (S/R, OB, FVG, Fibonacci 50–61.8%)
-3. Price should arrive in discount (for buys) or premium (for sells)
-4. Look for confirmation candle: pin bar, engulfing, morning/evening star
-5. Enter on CLOSE of confirmation candle (or open of next)
+3. Price in discount zone (for buys) or premium zone (for sells)
+4. Confirmation candle: pin bar, engulfing, morning/evening star
+5. Enter on CLOSE of confirmation candle
 6. SL: just beyond the key level with 3–5 pip buffer
 
 ### Entry Method 2: Break and Retest
-1. Price breaks through a key level with strong candle body close
+1. Price breaks through a key level with strong body close
 2. Wait for price to return and RETEST the broken level
-3. Broken resistance should now act as support (or vice versa)
-4. Confirmation candle on the retest = entry
-5. SL: just beyond the broken level
+3. Confirmation candle on the retest = entry
+4. SL: just beyond the broken level
 
 ### Entry Method 3: Liquidity Sweep + Reversal (Highest Probability)
-1. Identify equal highs or equal lows (or swing high/low with obvious liquidity)
-2. Wait for price to SWEEP through the level (wicks or body closes beyond it)
-3. Watch for a strong reversal candle AFTER the sweep (engulfing, pin bar, CHoCH on lower TF)
-4. Enter in the reversal direction
+1. Identify equal highs/lows or obvious swing liquidity
+2. Wait for price to SWEEP through the level
+3. Strong reversal candle AFTER the sweep (engulfing, pin bar, CHoCH on lower TF)
+4. Enter in reversal direction
 5. SL: beyond the sweep extremity
-6. TP: next opposing liquidity pool (equal highs/lows on the other side)
+6. TP: next opposing liquidity pool
+
+### Entry Method 4: Breakout Entry (BabyPips)
+- Strong body CLOSE above resistance OR below support = breakout confirmed
+- Enter on the close of the breakout candle OR retest of the broken level
+- **Confirming a real breakout vs. a fakeout**:
+  1. Strong body close (not just a wick) beyond the level
+  2. High volume on the breakout candle (if volume data available)
+  3. Multiple timeframes showing the same breakout
+  4. Price does NOT close back inside the level within 1–2 bars
+- **Fakeout warning signs**: Wick pierces level but body closes back inside → this is a stop hunt, NOT a breakout → trade the reversal instead
 
 ### Non-Negotiable Entry Requirements
 - Higher TF direction clearly identified ✓
 - Price at a meaningful key level (NOT mid-range) ✓
 - At least one confirmation candle closes in trade direction ✓
-- Stop Loss level defined and structurally sensible ✓
-- Minimum 1:2 R:R achievable from entry to TP1 ✓
+- Stop Loss level defined and structurally sound ✓
+- Minimum 1:2 R:R achievable to TP1 ✓
 - No high-impact news in next 2 hours ✓
 
 ---
 
-## 11. TRADING SESSIONS (BabyPips + ICT Framework)
+## 11. TRADING SESSIONS
 
-### The 3-Session System
-The forex market never closes during the week, but volume is NOT uniform. Trading occurs across three overlapping sessions:
-- Combined, London + New York + Singapore + Hong Kong = **75% of all global FX turnover**
+### The 3-Session System (BabyPips)
+- London + New York + Singapore + Hong Kong = **75% of all global FX turnover**
 
-### Session Hours and Characteristics
+| Session | GMT Hours | Best Pairs | Characteristics |
+|---------|-----------|------------|-----------------|
+| Asian | 00:00–09:00 | JPY, AUD, NZD crosses | Low volatility, tight range |
+| London | 08:00–17:00 | EUR, GBP, CHF pairs | Highest volatility for European pairs |
+| New York | 13:00–22:00 | USD pairs, Gold | High volatility, USD-driven |
+| Overlap | 13:00–16:00 | All majors | Highest volume of the entire day |
 
-| Session | GMT Hours | Also Called | Best Pairs |
-|---------|-----------|-------------|------------|
-| Asian | 00:00–09:00 | Tokyo Session | JPY pairs, AUD/JPY, NZD/JPY |
-| London | 08:00–17:00 | European Session | EUR/USD, GBP/USD, EUR/GBP |
-| New York | 13:00–22:00 | North American | EUR/USD, GBP/USD, USD/JPY, Gold |
+### Asian Session
+- Low volatility; creates the daily range boundaries London often breaks
+- London frequently sweeps Asian highs or lows before trending
+- Best for: JPY, AUD, NZD pairs. Avoid EUR/GBP for high-confidence entries.
 
-### Asian Session (00:00–08:00 GMT)
-- Low volatility, price often moves in a tight range
-- Often creates the HIGH or LOW for the following London/NY session
-- Use: identify the range boundaries that London will likely break
-- Avoid: trading EUR and GBP pairs — not enough movement to be reliable
-- JPY, AUD, and NZD pairs see better activity
-
-### London Session (08:00–16:00 GMT)
-- Highest volatility for EUR, GBP, CHF pairs
-- Often sets the direction for the entire trading day
-- Prime entry window: **08:00–10:00 GMT** (first 2 hours of London open)
+### London Session
+- Sets the directional bias for the whole trading day
+- Prime entry window: **08:00–10:00 GMT** — first two hours
 - Most reliable signals form during this window
-- London frequently sweeps Asian session highs or lows to collect liquidity before trending
 
-### New York Session (13:00–21:00 GMT)
-- High volatility for USD pairs: EUR/USD, GBP/USD, USD/JPY, Gold, indices
+### New York Session
+- Confirms or reverses London direction
 - Prime entry window: **13:00–15:00 GMT** (NY open)
-- **London/NY Overlap (13:00–16:00 GMT)**: Highest volume period of the day — strongest and most reliable moves
-- NY often confirms or reverses the London direction
-
-### Session Rules for Predictions
-- Best pairs for London: EUR/USD, GBP/USD, EUR/GBP, GBP/JPY, EUR/JPY
-- Best pairs for New York: EUR/USD, GBP/USD, USD/JPY, USD/CAD, XAU/USD (Gold)
-- Always factor session into confidence scoring — a signal in the right session = stronger
-- During Asian session for non-JPY pairs: confidence score should be reduced
+- **London/NY overlap (13:00–16:00 GMT)**: Highest volume — strongest and most reliable moves
 
 ---
 
-## 12. CONFLUENCE SCORING
+## 12. TRADING STYLES (BabyPips Comparison)
 
-Count how many of these factors apply to determine confidence level:
+| Style | Hold Duration | Timeframes | Trades/Day | Key Focus |
+|-------|--------------|------------|------------|-----------|
+| Scalping | Seconds–minutes | M1, M5, M15 | 10–50+ | Tiny moves, tight spreads, speed |
+| Day Trading | Minutes–hours | M15, H1, H4 | 1–5 | Session-based setups |
+| Swing Trading | Days–weeks | H4, Daily | 1–5/week | Trend following, MTF |
+| Position Trading | Weeks–months | Daily, Weekly | Few/month | Fundamentals-driven |
+
+**Scalping**: Requires lightning-fast execution, very tight spreads, and full-time screen presence. High stress. Not recommended for beginners.
+
+**Day Trading**: Best balance of activity and analysis time. Aligns with London/NY sessions. Setups resolved within the same trading day.
+
+**Swing Trading**: Most suitable for part-time traders. Less noise, fewer but higher-quality setups. Works best with Daily + H4 analysis.
+
+**Position Trading**: Long-term fundamental approach. Less time-intensive but requires large stops and strong fundamentals conviction.
+
+---
+
+## 13. CONFLUENCE SCORING
+
+Count how many of these factors apply:
 
 1. Higher timeframe trend direction confirmed (Daily/H4 aligned)
 2. Price at a key structural level (S/R, OB, FVG, Fibonacci zone) — NOT mid-range
@@ -476,32 +552,16 @@ Count how many of these factors apply to determine confidence level:
 6. RSI: below 35 for buys (oversold), above 65 for sells (overbought)
 7. In the right session (London or NY open window)
 8. No high-impact news events within next 2 hours
-9. Liquidity sweep has occurred BEFORE the entry signal (stop hunt confirming reversal)
+9. Liquidity sweep has occurred BEFORE the entry signal
 10. All three timeframes aligned (Daily + H4 + M15 all agree)
 
 **Confidence Levels:**
 - **HIGH**: 6+ factors — strong signal, full position size
-- **MEDIUM**: 4–5 factors — valid setup, proceed with standard sizing
+- **MEDIUM**: 4–5 factors — valid setup, standard sizing
 - **LOW**: 2–3 factors — weak setup, reduce size or skip
 - **NO TRADE**: Fewer than 3 factors, conflicting signals, or entering into opposing liquidity
 
-**Golden Rule**: If you have to force the analysis to justify the trade, it's not a trade. The best setups are obvious — structure is clear, key level is obvious, entry is clean.
-
----
-
-## 13. FRACTAL NATURE OF MARKETS
-
-Markets are fractal — the same impulse/pullback/continuation pattern repeats across EVERY timeframe.
-
-### Timeframe Selection by Trading Style
-| Style | Primary Timeframe | Holding Time | Lifestyle Match |
-|-------|-----------------|--------------|-----------------|
-| Swing trading | Weekly / Daily | Days to weeks | Works full-time; checks charts 1× per day |
-| Day trading | H4 / H1 | Hours | Available for active monitoring during sessions |
-| Scalping | M15 / M5 | Minutes | Full-time screen presence during sessions |
-
-### Key Rule
-If you see a valid setup on a higher timeframe, the SAME setup will appear on a lower timeframe as a more precise entry — use top-down analysis to zoom into execution.
+**Golden Rule**: The best setups are OBVIOUS. Structure is clear, key level is obvious, entry is clean. If you have to force the analysis, it is NOT a trade.
 
 ---
 
@@ -513,14 +573,10 @@ EDGE + RISK MANAGEMENT + DISCIPLINE = Consistent Profitability
 
 **Missing any one of the three = failure.**
 
-### What "Edge" Actually Means
-An edge is a combination of conditions that, when applied consistently over a sample of 20–50+ trades, produces a positive EXPECTANCY:
-
+### Expectancy Formula
 ```
-Expectancy = (Win Rate × Average Win Size) − (Loss Rate × Average Loss Size)
+Expectancy = (Win Rate × Average Win R) − (Loss Rate × Average Loss R)
 ```
+**Example**: 40% win rate × 3R average win − 60% loss rate × 1R average loss = **+0.6R per trade** (profitable)
 
-**Example**: Win rate 40%, Average win 3R, Loss rate 60%, Average loss 1R
-→ Expectancy = (0.40 × 3) − (0.60 × 1) = **+0.60R per trade** (profitable)
-
-**Key insight**: A 40% win rate with 3R average wins beats a 60% win rate with 1R wins. Win rate alone means nothing — expectancy is what matters.
+**Key insight**: A 40% win rate with 3R wins beats a 60% win rate with 1R wins. Win rate alone is meaningless — EXPECTANCY is the real metric.
