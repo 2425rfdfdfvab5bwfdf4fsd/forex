@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, Fragment } from 'react'
 import { JournalEntry, TradeOutcome } from '@/lib/types'
 import { getJournal, updateOutcome, deleteEntry, exportToCSV, getStats } from '@/lib/journal'
 import OutcomeModal from '@/components/journal/OutcomeModal'
@@ -41,7 +41,7 @@ export default function JournalPage() {
         {entries.length > 0 && (
           <button
             onClick={() => exportToCSV(entries)}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all"
             style={{
               background: 'var(--bg-elevated)',
               border: '1px solid var(--border)',
@@ -117,9 +117,8 @@ export default function JournalPage() {
                   const confStyle = CONFIDENCE_STYLES[entry.confidence]
 
                   return (
-                    <>
+                    <Fragment key={entry.id}>
                       <tr
-                        key={entry.id}
                         className="cursor-pointer transition-colors"
                         style={{
                           borderBottom: isExpanded ? 'none' : '1px solid var(--border)',
@@ -177,7 +176,7 @@ export default function JournalPage() {
                       </tr>
 
                       {isExpanded && (
-                        <tr key={`${entry.id}-expanded`}>
+                        <tr>
                           <td
                             colSpan={13}
                             className="px-6 py-4"
@@ -220,7 +219,7 @@ export default function JournalPage() {
                           </td>
                         </tr>
                       )}
-                    </>
+                    </Fragment>
                   )
                 })}
               </tbody>

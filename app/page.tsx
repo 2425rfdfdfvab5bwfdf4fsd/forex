@@ -132,8 +132,8 @@ export default function PredictorPage() {
             <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Paste ChatGPT Chart Analysis *
             </label>
-            <span className="text-xs" style={{ color: analysis.length < MIN_ANALYSIS_CHARS ? '#EF4444' : 'var(--text-muted)' }}>
-              {analysis.length} / {MIN_ANALYSIS_CHARS} min chars
+            <span className="text-xs" style={{ color: analysis.trim().length < MIN_ANALYSIS_CHARS ? '#EF4444' : 'var(--text-muted)' }}>
+              {analysis.trim().length} / {MIN_ANALYSIS_CHARS} min chars
             </span>
           </div>
           <textarea
@@ -173,7 +173,7 @@ export default function PredictorPage() {
           <p className="text-xs text-center" style={{ color: 'var(--text-muted)' }}>
             {!pair || !timeframe || !session
               ? 'Select pair, timeframe, and session to continue'
-              : `Add ${MIN_ANALYSIS_CHARS - analysis.length} more characters to your analysis`}
+              : `Add ${Math.max(0, MIN_ANALYSIS_CHARS - analysis.trim().length)} more characters to your analysis`}
           </p>
         )}
       </form>
