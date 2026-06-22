@@ -6,16 +6,19 @@ import { Prediction, JournalEntry } from '@/lib/types'
 import { saveToJournal } from '@/lib/journal'
 import { PAIRS, TIMEFRAMES, SESSIONS, BIASES, FIELD_STYLE, MIN_ANALYSIS_CHARS } from '@/lib/constants'
 
+const FETCH_TIMEOUT_MS = 90_000
+
 export default function PredictorPage() {
-  const [pair, setPair] = useState('')
+  const [pair, setPair]           = useState('')
   const [timeframe, setTimeframe] = useState('')
-  const [session, setSession] = useState('')
-  const [bias, setBias] = useState('No Bias')
-  const [analysis, setAnalysis] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [session, setSession]     = useState('')
+  const [bias, setBias]           = useState('No Bias')
+  const [analysis, setAnalysis]   = useState('')
+  const [loading, setLoading]     = useState(false)
+  const [error, setError]         = useState<string | null>(null)
   const [prediction, setPrediction] = useState<Prediction | null>(null)
-  const [saved, setSaved] = useState(false)
+  const [saved, setSaved]         = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   const canSubmit = pair && timeframe && session && analysis.trim().length >= MIN_ANALYSIS_CHARS && !loading
 
@@ -25,12 +28,17 @@ export default function PredictorPage() {
     setError(null)
     setPrediction(null)
     setSaved(false)
+    setSaveError(null)
+
+    const controller = new AbortController()
+    const timeoutId  = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
 
     try {
       const res = await fetch('/api/predict', {
-        method: 'POST',
+        method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pair, timeframe, session, bias, analysis }),
+        body:    JSON.stringify({ pair, timeframe, session, bias, analysis }),
+        signal:  controller.signal,
       })
 
       const data = await res.json()
@@ -41,37 +49,47 @@ export default function PredictorPage() {
 
       setPrediction(data)
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred.')
+      if (err instanceof Error && err.name === 'AbortError') {
+        setError('Request timed out after 90 seconds. The AI may be busy — please try again.')
+      } else {
+        setError(err instanceof Error ? err.message : 'An unexpected error occurred.')
+      }
     } finally {
+      clearTimeout(timeoutId)
       setLoading(false)
     }
   }
 
   function handleSave() {
     if (!prediction) return
-    const entry: JournalEntry = {
-      id: Date.now().toString(),
-      date: new Date().toISOString(),
-      pair,
-      timeframe,
-      session,
-      bias,
-      direction: prediction.direction,
-      confidence: prediction.confidence,
-      entryZone: prediction.entryZone,
-      stopLoss: prediction.stopLoss,
-      tp1: prediction.tp1,
-      tp2: prediction.tp2,
-      tp3: prediction.tp3,
-      tp1RR: prediction.tp1RR,
-      tp2RR: prediction.tp2RR,
-      tp3RR: prediction.tp3RR,
-      outcome: 'PENDING',
-      notes: '',
-      prediction,
+    setSaveError(null)
+    try {
+      const entry: JournalEntry = {
+        id:         Date.now().toString(),
+        date:       new Date().toISOString(),
+        pair,
+        timeframe,
+        session,
+        bias,
+        direction:  prediction.direction,
+        confidence: prediction.confidence,
+        entryZone:  prediction.entryZone,
+        stopLoss:   prediction.stopLoss,
+        tp1:        prediction.tp1,
+        tp2:        prediction.tp2,
+        tp3:        prediction.tp3,
+        tp1RR:      prediction.tp1RR,
+        tp2RR:      prediction.tp2RR,
+        tp3RR:      prediction.tp3RR,
+        outcome:    'PENDING',
+        notes:      '',
+        prediction,
+      }
+      saveToJournal(entry)
+      setSaved(true)
+    } catch {
+      setSaveError('Could not save to journal — storage may be full.')
     }
-    saveToJournal(entry)
-    setSaved(true)
   }
 
   return (
@@ -144,11 +162,11 @@ export default function PredictorPage() {
             className="w-full rounded-lg px-4 py-3 text-sm resize-none focus:outline-none transition-colors"
             style={{
               background: 'var(--bg-elevated)',
-              border: '1px solid var(--border)',
-              color: 'var(--text-primary)',
+              border:     '1px solid var(--border)',
+              color:      'var(--text-primary)',
             }}
             onFocus={(e) => { e.target.style.borderColor = '#3B82F6' }}
-            onBlur={(e) => { e.target.style.borderColor = 'var(--border)' }}
+            onBlur={(e)  => { e.target.style.borderColor = 'var(--border)' }}
           />
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
             Go to ChatGPT → upload your chart screenshot → use the analysis prompt → paste the result here
@@ -161,12 +179,12 @@ export default function PredictorPage() {
           className="w-full py-3.5 rounded-xl font-semibold text-sm transition-all"
           style={{
             background: canSubmit ? 'linear-gradient(135deg, #22C55E, #16A34A)' : 'var(--bg-elevated)',
-            color: canSubmit ? '#000' : 'var(--text-muted)',
-            cursor: canSubmit ? 'pointer' : 'not-allowed',
-            border: `1px solid ${canSubmit ? 'transparent' : 'var(--border)'}`,
+            color:      canSubmit ? '#000' : 'var(--text-muted)',
+            cursor:     canSubmit ? 'pointer' : 'not-allowed',
+            border:     `1px solid ${canSubmit ? 'transparent' : 'var(--border)'}`,
           }}
         >
-          {loading ? '⏳ Analysing...' : '⚡ Analyse Trade'}
+          {loading ? '⏳ Analysing…' : '⚡ Analyse Trade'}
         </button>
 
         {!canSubmit && !loading && (
@@ -178,7 +196,7 @@ export default function PredictorPage() {
         )}
       </form>
 
-      {/* Error */}
+      {/* API error */}
       {error && (
         <div
           className="rounded-xl p-4 text-sm"
@@ -199,6 +217,7 @@ export default function PredictorPage() {
             </span>
             <div className="h-px flex-1" style={{ background: 'var(--border)' }} />
           </div>
+
           <PredictionCard
             prediction={prediction}
             pair={pair}
@@ -206,6 +225,13 @@ export default function PredictorPage() {
             onSave={handleSave}
             saved={saved}
           />
+
+          {/* Save error (shown below the card, not inside it) */}
+          {saveError && (
+            <p className="text-xs text-center" style={{ color: '#FCA5A5' }}>
+              {saveError}
+            </p>
+          )}
         </div>
       )}
 
@@ -216,10 +242,10 @@ export default function PredictorPage() {
           </h3>
           <div className="grid md:grid-cols-4 gap-4">
             {[
-              { step: '1', title: 'Open your chart', desc: 'Take a screenshot of your setup on TradingView, MT4, or MT5' },
-              { step: '2', title: 'Get ChatGPT analysis', desc: 'Upload screenshot to ChatGPT (GPT-4o) with the analysis prompt' },
-              { step: '3', title: 'Fill in context', desc: 'Select pair, timeframe, session and optionally your own bias' },
-              { step: '4', title: 'Get your prediction', desc: 'Paste the analysis and click Analyse Trade for a structured recommendation' },
+              { step: '1', title: 'Open your chart',       desc: 'Take a screenshot of your setup on TradingView, MT4, or MT5' },
+              { step: '2', title: 'Get ChatGPT analysis',  desc: 'Upload screenshot to ChatGPT (GPT-4o) with the analysis prompt' },
+              { step: '3', title: 'Fill in context',       desc: 'Select pair, timeframe, session and optionally your own bias' },
+              { step: '4', title: 'Get your prediction',   desc: 'Paste the analysis and click Analyse Trade for a structured recommendation' },
             ].map((item) => (
               <div key={item.step} className="card-elevated p-4 space-y-2">
                 <div

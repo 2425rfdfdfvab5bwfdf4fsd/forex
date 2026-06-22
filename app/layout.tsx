@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, ReactNode } from 'next'
 import './globals.css'
 import Nav from '@/components/layout/Nav'
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <html lang="en">

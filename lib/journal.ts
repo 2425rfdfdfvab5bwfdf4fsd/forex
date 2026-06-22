@@ -9,7 +9,12 @@ function isClient(): boolean {
 }
 
 function persistJournal(entries: JournalEntry[]): void {
-  localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries))
+  try {
+    localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries))
+  } catch (err) {
+    console.error('[journal] Failed to persist — storage may be full:', err)
+    throw new Error('Journal storage is full. Please export and clear some entries.')
+  }
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────

@@ -1,0 +1,56 @@
+Analyze this Forex chart image as a professional price action trader. 
+Provide a detailed structured analysis covering ALL of the following sections. 
+Be specific with price levels wherever possible.
+
+---
+
+**PAIR & TIMEFRAME**
+- What pair is this? What timeframe is shown?
+
+---
+
+**HIGHER TIMEFRAME TREND (External Structure)**
+- What is the overall trend direction? (Bullish / Bearish / Ranging)
+- Identify the most recent Higher Highs (HH), Higher Lows (HL) OR Lower Highs (LH), Lower Lows (LL)
+- Has there been a recent Break of Structure (BOS) or Change of Character (CHoCH)?
+- Is price in an uptrend, downtrend, or consolidation?
+
+---
+
+**KEY LEVELS**
+- Identify major Support and Resistance levels with approximate prices
+- Are there any Order Blocks visible? (Last bearish candle before a bullish impulse, or last bullish candle before a bearish impulse) — give price zones
+- Are there any Fair Value Gaps (FVGs / imbalances) visible? (3-candle gaps) — give price zones
+- Are there any Equal Highs or Equal Lows (liquidity pools) visible? — give price levels
+- What are the most significant recent swing highs and swing lows?
+
+---
+
+**CURRENT PRICE CONTEXT**
+- Where is price currently sitting relative to the key levels?
+- Is price in a DISCOUNT zone (below the 50% midpoint of the current range) or PREMIUM zone (above it)?
+- Is price at a key level or floating mid-range?
+- Has there been a recent liquidity sweep (price briefly spiked through a swing high or low then reversed)?
+
+---
+
+**MOMENTUM AND CANDLESTICK SIGNALS**
+- Describe the most recent 3–5 candles. Are they bullish, bearish, or indecisive?
+- Is there a recognizable candlestick pattern? (Engulfing, Pin Bar, Doji, Morning Star, etc.) — be specific
+- Is momentum increasing or decreasing in the trend direction?
+
+---
+
+**TRADING SESSION**
+- What trading session does this chart appear to be in or approaching? (Asian / London / New York)
+
+---
+
+**OVERALL DIRECTIONAL BIAS**
+- Based purely on the structure and key levels visible, is the chart leaning BULLISH, BEARISH, or NEUTRAL?
+- What would need to happen for a HIGH-CONFIDENCE trade entry in either direction?
+- Are there any clear reasons NOT to trade this chart right now?
+
+---
+
+Be factual and specific. Quote price levels where visible. If something is unclear or not visible on the chart, say so — do not guess.

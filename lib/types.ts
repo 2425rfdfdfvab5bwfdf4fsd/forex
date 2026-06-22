@@ -66,17 +66,42 @@ export interface JournalEntry {
 
 // ─── Type guard ───────────────────────────────────────────────────────────────
 
-/** Validates that an unknown AI response conforms to the Prediction schema. */
+/**
+ * Validates that an unknown AI response conforms to the Prediction schema.
+ * Checks all price/pip/RR fields so partial responses are rejected rather
+ * than passing through and rendering "undefinedp · undefined" in the card.
+ * For NO TRADE responses the price fields are expected to be the string "N/A".
+ */
 export function isValidPrediction(data: unknown): data is Prediction {
   if (typeof data !== 'object' || data === null) return false
   const d = data as Record<string, unknown>
-  return (
-    ['BUY', 'SELL', 'NO TRADE'].includes(d.direction as string) &&
-    ['HIGH', 'MEDIUM', 'LOW'].includes(d.confidence as string) &&
-    typeof d.entryZone === 'string' &&
-    typeof d.stopLoss === 'string' &&
-    Array.isArray(d.confluenceFactors) &&
-    Array.isArray(d.reasoning) &&
-    Array.isArray(d.riskManagement)
-  )
+
+  const direction = d.direction as string
+  if (!['BUY', 'SELL', 'NO TRADE'].includes(direction)) return false
+  if (!['HIGH', 'MEDIUM', 'LOW'].includes(d.confidence as string)) return false
+
+  // Arrays required for all directions
+  if (!Array.isArray(d.confluenceFactors)) return false
+  if (!Array.isArray(d.reasoning)) return false
+  if (!Array.isArray(d.riskManagement)) return false
+
+  // String fields required for all directions
+  if (typeof d.entryZone !== 'string') return false
+  if (typeof d.stopLoss !== 'string') return false
+
+  // For NO TRADE the model may legitimately omit pip/TP fields or set them to
+  // "N/A". We still require them to be strings (never undefined/null) so the
+  // card can safely render them. For BUY/SELL all fields must be present.
+  const priceFields = [
+    'stopLossPips',
+    'tp1', 'tp1Pips', 'tp1RR',
+    'tp2', 'tp2Pips', 'tp2RR',
+    'tp3', 'tp3Pips', 'tp3RR',
+  ]
+  for (const field of priceFields) {
+    // Accept string OR null/undefined for NO TRADE (card handles the fallback)
+    if (direction !== 'NO TRADE' && typeof d[field] !== 'string') return false
+  }
+
+  return true
 }

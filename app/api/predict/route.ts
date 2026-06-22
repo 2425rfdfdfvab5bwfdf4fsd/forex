@@ -7,11 +7,23 @@ import { AI_MODELS, AI_CONFIG, MIN_ANALYSIS_SERVER_CHARS } from '@/lib/constants
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
 
-// ─── AI helpers ───────────────────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+/**
+ * Strips markdown code fences that some models wrap around JSON output
+ * despite explicit instructions not to. Handles ```json … ``` and ``` … ```.
+ */
+function stripCodeFences(text: string): string {
+  return text
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```\s*$/, '')
+    .trim()
+}
 
 /**
  * Sends a prediction request to the given Groq model and validates the response.
- * Throws if the model returns an empty or structurally invalid response.
+ * Does NOT use response_format — Llama 4 models do not support json_object mode.
+ * Relies on system prompt instructions + fence-stripping for reliable JSON output.
  */
 async function runPrediction(
   model: string,
@@ -24,16 +36,25 @@ async function runPrediction(
       { role: 'system', content: systemPrompt },
       { role: 'user',   content: userMessage },
     ],
-    temperature:     AI_CONFIG.temperature,
-    max_tokens:      AI_CONFIG.maxTokens,
-    response_format: { type: 'json_object' },
+    temperature: AI_CONFIG.temperature,
+    max_tokens:  AI_CONFIG.maxTokens,
   })
 
-  const content = completion.choices[0]?.message?.content
-  if (!content) throw new Error('Empty response from AI model')
+  const raw = completion.choices[0]?.message?.content
+  if (!raw) throw new Error('Empty response from AI model')
 
-  const parsed = JSON.parse(content)
-  if (!isValidPrediction(parsed)) throw new Error('AI returned an invalid prediction format')
+  const cleaned = stripCodeFences(raw)
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(cleaned)
+  } catch {
+    throw new Error('AI returned malformed JSON — cannot parse response')
+  }
+
+  if (!isValidPrediction(parsed)) {
+    throw new Error('AI returned an incomplete prediction structure — required fields missing')
+  }
 
   return parsed
 }
@@ -85,8 +106,9 @@ Please analyse this setup thoroughly using your knowledge base and return a stru
         return NextResponse.json(prediction)
       } catch (fallbackErr) {
         console.error('[predict] Fallback model also failed:', fallbackErr)
+        const detail = fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr)
         return NextResponse.json(
-          { error: 'AI prediction failed after retry. Please check your API key and try again.' },
+          { error: `Prediction failed: ${detail}. Please try again.` },
           { status: 502 },
         )
       }

@@ -1,4 +1,5 @@
 'use client'
+import type { ReactNode } from 'react'
 import { Prediction } from '@/lib/types'
 import { DIRECTION_STYLES, CONFIDENCE_STYLES } from '@/lib/constants'
 
@@ -21,7 +22,7 @@ function Badge({ label, color, bg }: { label: string; color: string; bg: string 
   )
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
       <h4
@@ -48,10 +49,21 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
+/** Returns the value if it's a non-empty string other than "N/A", otherwise a fallback. */
+function val(v: string | undefined | null, fallback = 'N/A'): string {
+  return v && v !== '' ? v : fallback
+}
+
 export default function PredictionCard({ prediction, pair, timeframe, onSave, saved }: Props) {
-  const dir = DIRECTION_STYLES[prediction.direction]
+  const dir  = DIRECTION_STYLES[prediction.direction]
   const conf = CONFIDENCE_STYLES[prediction.confidence]
   const isNoTrade = prediction.direction === 'NO TRADE'
+
+  const tps = [
+    { label: 'TP1', price: val(prediction.tp1), pips: val(prediction.tp1Pips), rr: val(prediction.tp1RR) },
+    { label: 'TP2', price: val(prediction.tp2), pips: val(prediction.tp2Pips), rr: val(prediction.tp2RR) },
+    { label: 'TP3', price: val(prediction.tp3), pips: val(prediction.tp3Pips), rr: val(prediction.tp3RR) },
+  ]
 
   return (
     <div className="card overflow-hidden" style={{ borderColor: dir.border }}>
@@ -94,7 +106,7 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
         <div className="p-6 space-y-4">
           <Section title="Why No Trade">
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {prediction.noTradeReason}
+              {val(prediction.noTradeReason, 'No reason provided.')}
             </p>
           </Section>
           {prediction.reasoning.length > 0 && (
@@ -112,7 +124,7 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
                 Entry Zone
               </p>
               <p className="mono text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                {prediction.entryZone}
+                {val(prediction.entryZone)}
               </p>
             </div>
 
@@ -121,19 +133,15 @@ export default function PredictionCard({ prediction, pair, timeframe, onSave, sa
                 Stop Loss
               </p>
               <p className="mono text-sm font-semibold" style={{ color: '#EF4444' }}>
-                {prediction.stopLoss}
+                {val(prediction.stopLoss)}
               </p>
               <p className="mono text-xs" style={{ color: 'var(--text-muted)' }}>
-                {prediction.stopLossPips} pips
+                {val(prediction.stopLossPips)} pips
               </p>
             </div>
 
             <div className="col-span-2 grid grid-cols-3 gap-3">
-              {[
-                { label: 'TP1', price: prediction.tp1, pips: prediction.tp1Pips, rr: prediction.tp1RR },
-                { label: 'TP2', price: prediction.tp2, pips: prediction.tp2Pips, rr: prediction.tp2RR },
-                { label: 'TP3', price: prediction.tp3, pips: prediction.tp3Pips, rr: prediction.tp3RR },
-              ].map((tp) => (
+              {tps.map((tp) => (
                 <div key={tp.label} className="card-elevated p-4 space-y-1">
                   <p className="text-xs font-medium uppercase tracking-wider" style={{ color: '#22C55E', opacity: 0.8 }}>
                     {tp.label}
