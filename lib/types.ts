@@ -1,3 +1,13 @@
+// ─── Shared union types ───────────────────────────────────────────────────────
+// Defined once here and referenced everywhere so a change to valid values
+// only needs to happen in one place.
+
+export type TradeDirection  = 'BUY' | 'SELL' | 'NO TRADE'
+export type ConfidenceLevel = 'HIGH' | 'MEDIUM' | 'LOW'
+export type TradeOutcome    = 'WIN' | 'LOSS' | 'BREAKEVEN' | 'PENDING' | 'MISSED'
+
+// ─── API types ────────────────────────────────────────────────────────────────
+
 export interface PredictionRequest {
   pair: string
   timeframe: string
@@ -7,7 +17,7 @@ export interface PredictionRequest {
 }
 
 export interface Prediction {
-  direction: 'BUY' | 'SELL' | 'NO TRADE'
+  direction: TradeDirection
   entryZone: string
   stopLoss: string
   stopLossPips: string
@@ -20,14 +30,14 @@ export interface Prediction {
   tp3: string
   tp3Pips: string
   tp3RR: string
-  confidence: 'HIGH' | 'MEDIUM' | 'LOW'
+  confidence: ConfidenceLevel
   confluenceFactors: string[]
   reasoning: string[]
   riskManagement: string[]
   noTradeReason: string | null
 }
 
-export type TradeOutcome = 'WIN' | 'LOSS' | 'BREAKEVEN' | 'PENDING' | 'MISSED'
+// ─── Journal types ────────────────────────────────────────────────────────────
 
 export interface JournalEntry {
   id: string
@@ -36,8 +46,10 @@ export interface JournalEntry {
   timeframe: string
   session: string
   bias: string
-  direction: 'BUY' | 'SELL' | 'NO TRADE'
-  confidence: 'HIGH' | 'MEDIUM' | 'LOW'
+  direction: TradeDirection
+  confidence: ConfidenceLevel
+  // Key price levels are flattened here for fast table rendering and CSV export
+  // without needing to reach into prediction.* every time.
   entryZone: string
   stopLoss: string
   tp1: string
@@ -48,5 +60,23 @@ export interface JournalEntry {
   tp3RR: string
   outcome: TradeOutcome
   notes: string
+  // Full prediction stored for the expandable detail row in the journal table.
   prediction: Prediction
+}
+
+// ─── Type guard ───────────────────────────────────────────────────────────────
+
+/** Validates that an unknown AI response conforms to the Prediction schema. */
+export function isValidPrediction(data: unknown): data is Prediction {
+  if (typeof data !== 'object' || data === null) return false
+  const d = data as Record<string, unknown>
+  return (
+    ['BUY', 'SELL', 'NO TRADE'].includes(d.direction as string) &&
+    ['HIGH', 'MEDIUM', 'LOW'].includes(d.confidence as string) &&
+    typeof d.entryZone === 'string' &&
+    typeof d.stopLoss === 'string' &&
+    Array.isArray(d.confluenceFactors) &&
+    Array.isArray(d.reasoning) &&
+    Array.isArray(d.riskManagement)
+  )
 }

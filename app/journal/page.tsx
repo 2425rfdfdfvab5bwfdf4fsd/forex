@@ -231,7 +231,6 @@ export default function JournalPage() {
 
       {modal && (
         <OutcomeModal
-          entryId={modal.id}
           currentOutcome={modal.outcome}
           currentNotes={modal.notes}
           onClose={() => setModal(null)}

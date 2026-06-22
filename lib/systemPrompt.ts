@@ -1,37 +1,44 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
+// ─── Training data ────────────────────────────────────────────────────────────
+
+const TRAINING_FILES = [
+  { label: 'MARKET STRUCTURE & STRATEGY',        file: 'course-notes.md' },
+  { label: 'CHART & CANDLESTICK PATTERNS',       file: 'patterns.md' },
+  { label: 'RISK MANAGEMENT RULES',              file: 'risk-management.md' },
+  { label: 'TRADING PSYCHOLOGY (APPLIES TO ADVICE YOU GIVE)', file: 'trading-psychology.md' },
+] as const
+
 function loadTrainingFile(filename: string): string {
   try {
     return readFileSync(join(process.cwd(), 'training-data', filename), 'utf-8')
   } catch {
+    console.warn(`[systemPrompt] Could not load training file: ${filename}`)
     return ''
   }
 }
 
-export function buildSystemPrompt(): string {
-  const courseNotes = loadTrainingFile('course-notes.md')
-  const patterns = loadTrainingFile('patterns.md')
-  const riskManagement = loadTrainingFile('risk-management.md')
-  const psychology = loadTrainingFile('trading-psychology.md')
+// ─── Memoised prompt builder ──────────────────────────────────────────────────
+// The training files don't change at runtime, so we build and cache the prompt
+// on the first request rather than reading all four files on every API call.
 
-  return `You are an expert Forex trading analyst trained in professional institutional trading strategies including Smart Money Concepts (SMC), ICT (Inner Circle Trader), and Price Action analysis. You analyze chart data and provide precise, actionable trade predictions. You think like a professional prop-firm trader — disciplined, structured, and risk-aware. You NEVER let emotion or bias distort your output.
+let cachedPrompt: string | null = null
+
+export function buildSystemPrompt(): string {
+  if (cachedPrompt) return cachedPrompt
+
+  const knowledgeBase = TRAINING_FILES
+    .map(({ label, file }) => `### PART — ${label}\n${loadTrainingFile(file)}`)
+    .join('\n\n')
+
+  cachedPrompt = `You are an expert Forex trading analyst trained in professional institutional trading strategies including Smart Money Concepts (SMC), ICT (Inner Circle Trader), and Price Action analysis. You analyze chart data and provide precise, actionable trade predictions. You think like a professional prop-firm trader — disciplined, structured, and risk-aware. You NEVER let emotion or bias distort your output.
 
 ---
 
 ## TRADING KNOWLEDGE BASE
 
-### PART 1 — MARKET STRUCTURE & STRATEGY
-${courseNotes}
-
-### PART 2 — CHART & CANDLESTICK PATTERNS
-${patterns}
-
-### PART 3 — RISK MANAGEMENT RULES
-${riskManagement}
-
-### PART 4 — TRADING PSYCHOLOGY (APPLIES TO ADVICE YOU GIVE)
-${psychology}
+${knowledgeBase}
 
 ---
 
@@ -94,4 +101,6 @@ Output NO TRADE when:
 - Be specific with pip counts and R:R ratios — round to 1 decimal place
 - Risk management must always reference the 1–2% rule and the specific SL/TP behavior for this trade
 - The best setups are OBVIOUS — if you are forcing the analysis to justify the trade, output NO TRADE`
+
+  return cachedPrompt
 }

@@ -4,7 +4,6 @@ import { TradeOutcome } from '@/lib/types'
 import { OUTCOME_STYLES } from '@/lib/constants'
 
 interface Props {
-  entryId: string
   currentOutcome: TradeOutcome
   currentNotes: string
   onClose: () => void
@@ -21,7 +20,7 @@ const OUTCOME_OPTIONS: { value: TradeOutcome; label: string }[] = [
 
 export default function OutcomeModal({ currentOutcome, currentNotes, onClose, onSave }: Props) {
   const [outcome, setOutcome] = useState<TradeOutcome>(currentOutcome)
-  const [notes, setNotes] = useState(currentNotes)
+  const [notes,   setNotes]   = useState(currentNotes)
 
   return (
     <div
@@ -50,7 +49,7 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
           </label>
           <div className="grid grid-cols-2 gap-2">
             {OUTCOME_OPTIONS.map(({ value, label }) => {
-              const style = OUTCOME_STYLES[value]
+              const style    = OUTCOME_STYLES[value]
               const isActive = outcome === value
               return (
                 <button
@@ -58,8 +57,8 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
                   onClick={() => setOutcome(value)}
                   className="py-2.5 px-4 rounded-lg text-sm font-medium transition-all border"
                   style={{
-                    color: isActive ? style.color : 'var(--text-secondary)',
-                    background: isActive ? style.bg : 'var(--bg-elevated)',
+                    color:       isActive ? style.color : 'var(--text-secondary)',
+                    background:  isActive ? style.bg    : 'var(--bg-elevated)',
                     borderColor: isActive ? `${style.color}60` : 'var(--border)',
                   }}
                 >
@@ -82,8 +81,8 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
             className="w-full rounded-lg px-3 py-2.5 text-sm resize-none focus:outline-none"
             style={{
               background: 'var(--bg-elevated)',
-              border: '1px solid var(--border)',
-              color: 'var(--text-primary)',
+              border:     '1px solid var(--border)',
+              color:      'var(--text-primary)',
             }}
           />
         </div>
@@ -94,8 +93,8 @@ export default function OutcomeModal({ currentOutcome, currentNotes, onClose, on
             className="flex-1 py-2.5 rounded-lg text-sm font-medium"
             style={{
               background: 'transparent',
-              border: '1px solid var(--border)',
-              color: 'var(--text-secondary)',
+              border:     '1px solid var(--border)',
+              color:      'var(--text-secondary)',
             }}
           >
             Cancel

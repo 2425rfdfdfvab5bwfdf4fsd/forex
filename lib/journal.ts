@@ -2,43 +2,53 @@ import { JournalEntry, TradeOutcome } from './types'
 
 const JOURNAL_KEY = 'forex_ai_journal'
 
+// ─── Private helpers ──────────────────────────────────────────────────────────
+
+function isClient(): boolean {
+  return typeof window !== 'undefined'
+}
+
+function persistJournal(entries: JournalEntry[]): void {
+  localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries))
+}
+
+// ─── Public API ───────────────────────────────────────────────────────────────
+
 export function getJournal(): JournalEntry[] {
-  if (typeof window === 'undefined') return []
+  if (!isClient()) return []
   try {
-    const data = localStorage.getItem(JOURNAL_KEY)
-    return data ? JSON.parse(data) : []
+    const raw = localStorage.getItem(JOURNAL_KEY)
+    return raw ? (JSON.parse(raw) as JournalEntry[]) : []
   } catch {
     return []
   }
 }
 
 export function saveToJournal(entry: JournalEntry): void {
-  if (typeof window === 'undefined') return
+  if (!isClient()) return
   const journal = getJournal()
-  const existing = journal.findIndex((e) => e.id === entry.id)
-  if (existing >= 0) {
-    journal[existing] = entry
+  const existingIndex = journal.findIndex((e) => e.id === entry.id)
+  if (existingIndex >= 0) {
+    journal[existingIndex] = entry
   } else {
-    journal.unshift(entry)
+    journal.unshift(entry) // newest first
   }
-  localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal))
+  persistJournal(journal)
 }
 
 export function updateOutcome(id: string, outcome: TradeOutcome, notes: string): void {
-  if (typeof window === 'undefined') return
+  if (!isClient()) return
   const journal = getJournal()
-  const idx = journal.findIndex((e) => e.id === id)
-  if (idx >= 0) {
-    journal[idx].outcome = outcome
-    journal[idx].notes = notes
-    localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal))
+  const index = journal.findIndex((e) => e.id === id)
+  if (index >= 0) {
+    journal[index] = { ...journal[index], outcome, notes }
+    persistJournal(journal)
   }
 }
 
 export function deleteEntry(id: string): void {
-  if (typeof window === 'undefined') return
-  const journal = getJournal().filter((e) => e.id !== id)
-  localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal))
+  if (!isClient()) return
+  persistJournal(getJournal().filter((e) => e.id !== id))
 }
 
 export function exportToCSV(entries: JournalEntry[]): void {
@@ -47,26 +57,30 @@ export function exportToCSV(entries: JournalEntry[]): void {
     'Confidence', 'Entry Zone', 'Stop Loss', 'TP1', 'TP1 R:R',
     'TP2', 'TP2 R:R', 'TP3', 'TP3 R:R', 'Outcome', 'Notes',
   ]
+
   const rows = entries.map((e) => [
     e.date, e.pair, e.timeframe, e.session, e.bias, e.direction,
     e.confidence, e.entryZone, e.stopLoss, e.tp1, e.tp1RR,
-    e.tp2, e.tp2RR, e.tp3, e.tp3RR, e.outcome, `"${e.notes.replace(/"/g, '""')}"`,
+    e.tp2, e.tp2RR, e.tp3, e.tp3RR, e.outcome,
+    `"${e.notes.replace(/"/g, '""')}"`, // escape double-quotes for CSV
   ])
-  const csv = [headers, ...rows].map((r) => r.join(',')).join('\n')
+
+  const csv  = [headers, ...rows].map((row) => row.join(',')).join('\n')
   const blob = new Blob([csv], { type: 'text/csv' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `forex-journal-${new Date().toISOString().slice(0, 10)}.csv`
-  a.click()
+  const url  = URL.createObjectURL(blob)
+
+  const link      = document.createElement('a')
+  link.href       = url
+  link.download   = `forex-journal-${new Date().toISOString().slice(0, 10)}.csv`
+  link.click()
   URL.revokeObjectURL(url)
 }
 
 export function getStats(entries: JournalEntry[]) {
-  const closed = entries.filter((e) => e.outcome !== 'PENDING')
-  const wins = entries.filter((e) => e.outcome === 'WIN').length
-  const losses = entries.filter((e) => e.outcome === 'LOSS').length
-  const be = entries.filter((e) => e.outcome === 'BREAKEVEN').length
+  const closed  = entries.filter((e) => e.outcome !== 'PENDING')
+  const wins    = entries.filter((e) => e.outcome === 'WIN').length
+  const losses  = entries.filter((e) => e.outcome === 'LOSS').length
+  const be      = entries.filter((e) => e.outcome === 'BREAKEVEN').length
   const winRate = closed.length > 0 ? Math.round((wins / closed.length) * 100) : 0
   return { total: entries.length, wins, losses, breakeven: be, winRate }
 }
