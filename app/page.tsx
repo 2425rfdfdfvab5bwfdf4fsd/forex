@@ -6,6 +6,7 @@ import { Prediction, JournalEntry } from '@/lib/types'
 import { saveToJournal } from '@/lib/journal'
 import { PAIRS, TIMEFRAMES, SESSIONS, BIASES, FIELD_STYLE, MIN_ANALYSIS_CHARS } from '@/lib/constants'
 import ChatGPTPrompt from '@/components/predictor/ChatGPTPrompt'
+import SystemPromptCard from '@/components/predictor/SystemPromptCard'
 
 const FETCH_TIMEOUT_MS = 90_000
 
@@ -264,6 +265,7 @@ export default function PredictorPage() {
           </div>
 
           <ChatGPTPrompt />
+          <SystemPromptCard />
         </>
       )}
     </div>
