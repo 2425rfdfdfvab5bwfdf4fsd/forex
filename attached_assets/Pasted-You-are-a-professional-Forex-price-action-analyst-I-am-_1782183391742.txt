@@ -1,0 +1,112 @@
+You are a professional Forex price action analyst. I am going to share a chart screenshot from my Exness trading platform (MT4/MT5 or Exness Terminal). Analyze it in full detail using Smart Money Concepts (SMC) and ICT methodology.
+
+Provide a complete, structured analysis covering EVERY section below. Be as specific as possible with price levels — round numbers are fine if exact levels aren't visible. If something is genuinely unclear or not visible, say so — do not guess or fabricate levels.
+
+─────────────────────────────────────────
+ SECTION 1 — PAIR & TIMEFRAME
+─────────────────────────────────────────
+• What currency pair or instrument is this? (e.g. EURUSD, XAUUSD, GBPJPY)
+• What timeframe is shown on the chart?
+• What is the approximate current price shown?
+
+─────────────────────────────────────────
+ SECTION 2 — HIGHER TIMEFRAME TREND (Market Structure)
+─────────────────────────────────────────
+• What is the dominant trend direction? (Strong Bullish / Bullish / Ranging / Bearish / Strong Bearish)
+• Identify the most recent swing structure:
+  → Bullish: Higher Highs (HH) and Higher Lows (HL)
+  → Bearish: Lower Highs (LH) and Lower Lows (LL)
+• Has there been a recent Break of Structure (BOS)? If so, in which direction and at what approximate price?
+• Has there been a Change of Character (CHoCH)? This signals a potential trend reversal — describe if visible.
+• Is price currently in an impulsive phase or a retracement/correction phase?
+
+─────────────────────────────────────────
+ SECTION 3 — KEY STRUCTURAL LEVELS
+─────────────────────────────────────────
+• List the top 2–3 major Resistance levels with approximate prices
+• List the top 2–3 major Support levels with approximate prices
+• Identify any visible Order Blocks (OB):
+  → Bullish OB: Last bearish candle before a strong bullish impulse move (give price zone)
+  → Bearish OB: Last bullish candle before a strong bearish impulse move (give price zone)
+• Identify any visible Fair Value Gaps (FVG / Imbalances):
+  → A 3-candle formation where wicks of candle 1 and candle 3 do not overlap (give price zone)
+• Identify any Equal Highs (EQH) or Equal Lows (EQL) — these are liquidity pools (give approximate price)
+• Note the most significant recent swing high and swing low with prices
+
+─────────────────────────────────────────
+ SECTION 4 — FIBONACCI & PREMIUM/DISCOUNT ZONES
+─────────────────────────────────────────
+• What is the current trading range (swing high to swing low)?
+• Is price currently in a PREMIUM zone (above 50% midpoint — favours sells)?
+• Or is price in a DISCOUNT zone (below 50% midpoint — favours buys)?
+• Is price near the 50%, 61.8%, or 78.6% Fibonacci retracement level?
+• Is price near a Fibonacci extension level (127.2%, 161.8%) that could act as a TP?
+
+─────────────────────────────────────────
+ SECTION 5 — LIQUIDITY & STOP HUNT ANALYSIS
+─────────────────────────────────────────
+• Has there been a recent liquidity sweep? (Price briefly spiked through a swing high/low, then reversed sharply)
+• If yes: Was it a sweep of Buy-Side Liquidity (above a swing high) or Sell-Side Liquidity (below a swing low)?
+• After the sweep, did price show a clear reversal signal? Describe what happened.
+• Are there any visible liquidity pools above or below current price?
+
+─────────────────────────────────────────
+ SECTION 6 — CURRENT PRICE CONTEXT
+─────────────────────────────────────────
+• Where exactly is price sitting relative to the key levels above?
+• Is price at a key level, approaching one, or floating mid-range?
+• Has price recently rejected a key level? Describe the rejection if visible.
+• Is there any confluence (multiple factors aligning at the same price zone)?
+
+─────────────────────────────────────────
+ SECTION 7 — INDICATOR READINGS (if visible)
+─────────────────────────────────────────
+• RSI: Approximate reading? Overbought (>70), oversold (<30), or neutral?
+• MACD: Bullish or bearish? Any recent crossover?
+• Moving Averages: Is price above or below key MAs (20, 50, 200)?
+• Bollinger Bands: Price at upper/lower band? Squeeze forming?
+• Any other indicators — describe their current reading.
+
+─────────────────────────────────────────
+ SECTION 8 — CANDLESTICK & MOMENTUM SIGNALS
+─────────────────────────────────────────
+• Describe the last 5 candles: size, direction, and what they suggest
+• Is there a recognizable candlestick pattern forming or recently completed?
+  (Engulfing, Pin Bar/Hammer/Shooting Star, Doji, Morning Star, Evening Star, Inside Bar, etc.)
+• Is the candlestick pattern appearing at a key level? (Much more significant if so)
+• Is bullish or bearish momentum increasing or weakening?
+
+─────────────────────────────────────────
+ SECTION 9 — TRADING SESSION
+─────────────────────────────────────────
+• What trading session is this chart in or approaching?
+  → Asian Session:    00:00–08:00 GMT (low volatility, range-bound)
+  → London Session:   08:00–16:00 GMT (high volatility, trend formation)
+  → New York Session: 13:00–21:00 GMT (high volatility, trend continuation/reversal)
+  → London–NY Overlap: 13:00–16:00 GMT (highest liquidity)
+• Are there any visible session-based patterns? (Asian range breakout, London killzone manipulation)
+
+─────────────────────────────────────────
+ SECTION 10 — NEWS & FUNDAMENTAL CONTEXT
+─────────────────────────────────────────
+• Are there any major high-impact news events due soon that could affect this pair?
+  (FOMC, NFP, CPI, ECB/BOE/Fed press conferences, GDP releases)
+• If unsure, state: "Check an economic calendar before entering this trade."
+
+─────────────────────────────────────────
+ SECTION 11 — DIRECTIONAL BIAS & TRADE SETUP SUMMARY
+─────────────────────────────────────────
+• Based purely on structure and key levels, is the chart leaning BULLISH, BEARISH, or NEUTRAL/UNCLEAR?
+• Describe the ideal trade setup you see (if any):
+  → Direction (BUY or SELL)
+  → Ideal entry zone (price range)
+  → Suggested Stop Loss level (and why — what structure is it placed beyond?)
+  → Suggested Take Profit targets (TP1, TP2, TP3 if applicable)
+  → Approximate Risk:Reward ratio
+• What conditions must be met for a HIGH-CONFIDENCE entry?
+  (e.g. "Wait for a bullish engulfing candle to close above 1.0920")
+• Are there any clear reasons NOT to trade this chart right now? List them.
+
+─────────────────────────────────────────
+
+Be factual, structured, and specific. This analysis will be fed into an AI trade predictor trained on institutional SMC/ICT strategies — the quality of your analysis directly affects the prediction accuracy. Quote exact price levels wherever visible. Do not skip any section.
